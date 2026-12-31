@@ -6,7 +6,7 @@ export const NEEDS = [
   { id: "quote", label: "Get a price first" },
   { id: "engineer", label: "Find an engineer" },
   { id: "failing", label: "My cesspool is failing" },
-  { id: "list", label: "Get information and a list of contractors" },
+  { id: "list", label: "Info and a contractor list" },
   { id: "unsure", label: "I'm not sure yet" },
 ] as const;
 export type NeedId = (typeof NEEDS)[number]["id"];
