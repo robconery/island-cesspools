@@ -1,26 +1,39 @@
 @import "tailwindcss";
 
 /*
-  One small token set. Change these to make the app yours.
-  ink: text, paper: surfaces, line: borders, accent: the one primary action.
+  The palette comes from a Hawaii shoreline at mid-morning. shell and sand are the ground,
+  lagoon and reef are shallow and deep water, coral and plumeria are small accents, ink is
+  the deep channel. Only reef carries actions. See .interface-design/system.md.
 */
+@font-face { font-family: "Bricolage"; src: url("/fonts/bricolage.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Bricolage"; src: url("/fonts/bricolage-ext.woff2") format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0100-024F, U+1E00-1EFF; }
+@font-face { font-family: "Figtree"; src: url("/fonts/figtree.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("/fonts/figtree-ext.woff2") format("woff2"); font-weight: 300 900; font-display: swap; unicode-range: U+0100-024F, U+1E00-1EFF; }
+
 @theme {
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Figtree", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Bricolage", "Figtree", ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
 
-  --color-paper: #fbfbfa;
+  --color-paper: #fdf9f1;
   --color-card: #ffffff;
-  --color-sunk: #f3f3f1;
-  --color-line: #e4e4e0;
-  --color-line-2: #cfcfc9;
-  --color-ink: #18181b;
-  --color-ink-2: #52525b;
-  --color-ink-3: #8a8a93;
-  --color-accent: #2554d9;
-  --color-accent-2: #1d44b3;
-  --color-good: #157f3b;
-  --color-warn: #a15c00;
-  --color-bad: #b42318;
+  --color-sunk: #f7efe0;
+  --color-sand: #f3e4ca;
+  --color-lagoon: #d8efec;
+  --color-lagoon-2: #a9dad6;
+  --color-coral: #f6bfae;
+  --color-coral-soft: #fdebe4;
+  --color-plumeria: #f8dc92;
+  --color-line: #eadfca;
+  --color-line-2: #9a8f7a;
+  --color-ink: #12394a;
+  --color-ink-2: #3f5f6d;
+  --color-ink-3: #5b7480;
+  --color-accent: #0b6470;
+  --color-accent-2: #084d57;
+  --color-good: #1f6b4a;
+  --color-warn: #8a5200;
+  --color-bad: #a8381f;
 }
 
 @layer base {
@@ -28,31 +41,62 @@
     background: var(--color-paper);
     color: var(--color-ink);
     -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
-  ::selection {
-    background: color-mix(in srgb, var(--color-accent) 20%, transparent);
-  }
-  :focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 2px;
-  }
+  body { font-size: 1.0625rem; line-height: 1.6; }
+  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
+  p, li { text-wrap: pretty; }
+  ::selection { background: var(--color-plumeria); }
+  :focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+  button, [role="button"], label, summary { touch-action: manipulation; }
 }
 
+@utility wrap { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+@utility display { @apply font-display text-[2.5rem] leading-[1.04] font-semibold tracking-[-0.03em] sm:text-6xl; }
+@utility title { @apply font-display text-[1.875rem] leading-[1.12] font-semibold tracking-[-0.02em] sm:text-[2.5rem]; }
+@utility subtitle { @apply font-display text-xl leading-snug font-semibold tracking-[-0.01em]; }
+
 @utility btn {
-  @apply inline-flex h-10 items-center justify-center gap-2 rounded-lg px-4 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-base font-semibold disabled:cursor-not-allowed disabled:opacity-60;
+  transition: background-color 150ms, transform 120ms cubic-bezier(0.23, 1, 0.32, 1);
+  &:active { transform: scale(0.97); }
 }
-@utility btn-primary {
-  @apply btn bg-accent text-white hover:bg-accent-2;
-}
-@utility btn-secondary {
-  @apply btn border border-line-2 bg-card text-ink hover:bg-sunk;
-}
-@utility btn-danger {
-  @apply btn border border-bad/30 bg-card text-bad hover:bg-bad/5;
-}
+@utility btn-primary { @apply btn bg-accent text-white hover:bg-accent-2; }
+@utility btn-secondary { @apply btn border border-line-2 bg-card text-ink hover:bg-sunk; }
+@utility btn-danger { @apply btn border border-bad/30 bg-card text-bad hover:bg-bad/5; }
 @utility field {
-  @apply h-10 w-full rounded-lg border border-line-2 bg-card px-3 text-sm text-ink placeholder:text-ink-3 focus:border-accent focus:outline-none;
+  @apply min-h-12 w-full rounded-xl border border-line-2 bg-card px-4 text-base text-ink placeholder:text-ink-3;
 }
-@utility card {
-  @apply rounded-xl border border-line bg-card;
+@utility card { @apply rounded-3xl border border-line bg-card; }
+@utility link { @apply font-semibold text-accent underline decoration-lagoon-2 decoration-2 underline-offset-4 hover:decoration-accent; }
+
+/* Guides: long reading. */
+.prose { max-width: 42rem; }
+.prose > * + * { margin-top: 1.1rem; }
+.prose h2 { font-size: 1.625rem; line-height: 1.2; font-weight: 600; letter-spacing: -0.015em; margin-top: 2.75rem; }
+.prose > h2:first-child { margin-top: 0; }
+.prose h3 { font-size: 1.1875rem; font-weight: 600; margin-top: 1.75rem; }
+.prose ul { list-style: disc; padding-left: 1.25rem; }
+.prose ol { list-style: decimal; padding-left: 1.4rem; }
+.prose li + li { margin-top: 0.5rem; }
+.prose li::marker { color: var(--color-accent); font-weight: 600; }
+.prose a { font-weight: 600; color: var(--color-accent); text-decoration: underline; text-decoration-color: var(--color-lagoon-2); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.prose table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 1rem; }
+.prose th { text-align: left; font-weight: 600; }
+.prose th, .prose td { padding: 0.75rem 0.75rem 0.75rem 0; border-bottom: 1px solid var(--color-line); vertical-align: top; }
+
+/* The plan steps slide in the direction of travel. */
+@media (prefers-reduced-motion: no-preference) {
+  .step-in { animation: step-in 260ms cubic-bezier(0.23, 1, 0.32, 1); }
+  @keyframes step-in { from { opacity: 0; transform: translateX(18px); } }
+  .swell { animation: swell 9s ease-in-out infinite alternate; }
+  .swell-2 { animation: swell 12s ease-in-out infinite alternate-reverse; }
+  @keyframes swell { from { transform: translateX(-14px); } to { transform: translateX(14px); } }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { font-size: 11pt; }
+  .card { break-inside: avoid; }
 }

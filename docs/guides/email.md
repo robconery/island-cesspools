@@ -14,6 +14,10 @@ Sign-in codes go out by email through [Resend](https://resend.com). The free pla
    `MAIL_FROM` must use the domain you verified. Replies go to that address, so use one you read.
 4. Restart `bun run dev` and sign in again. The code now arrives by email.
 
+## Homeowner requests
+
+Set `LEADS_TO` to the address that should get new requests. Without it, requests are saved in the database but not emailed. Homeowners get a confirmation from `MAIL_FROM` that invites them to reply, so that inbox must be read.
+
 ## How it behaves
 
 - The sign-in screen says "Code sent" only when Resend accepts the email. If Resend refuses it (a bad key or an unverified domain), the screen shows an error and the reason goes to the terminal.
@@ -26,6 +30,7 @@ Sign-in codes go out by email through [Resend](https://resend.com). The free pla
 ```bash
 bunx wrangler secret put RESEND_API_KEY --name <your-app-name>
 bunx wrangler secret put MAIL_FROM --name <your-app-name>
+bunx wrangler secret put LEADS_TO --name <your-app-name>
 ```
 
 ## Change the email

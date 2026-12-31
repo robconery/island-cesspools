@@ -29,6 +29,8 @@ export type Answers = {
   priority: Priority | null;
   bedrooms: number;
   site: Site;
+  /** More than one home uses it. Federal law has banned those cesspools since April 5, 2005. */
+  shared: boolean;
   /** Adding a bedroom, bathroom or kitchen. */
   renovating: boolean;
   /** Repeated spills, pumping more than twice in a year, or other failure. */
@@ -53,6 +55,7 @@ export function toParams(a: Answers): string {
     priority: a.priority ? String(a.priority) : "unknown",
     bedrooms: String(a.bedrooms),
     site: a.site,
+    shared: a.shared ? "yes" : "no",
     renovating: a.renovating ? "yes" : "no",
     failing: a.failing ? "yes" : "no",
     lives: a.livesThere ? "yes" : "no",
@@ -76,6 +79,7 @@ export function fromParams(q: Record<string, string | string[] | undefined>): An
     priority: p === 1 || p === 2 || p === 3 ? p : null,
     bedrooms,
     site,
+    shared: s("shared") === "yes",
     renovating: s("renovating") === "yes",
     failing: s("failing") === "yes",
     livesThere: s("lives") === "yes",
@@ -182,10 +186,11 @@ export function loanFit(a: Pick<Answers, "livesThere" | "tier" | "priority">): L
 
 // ---------- Urgency ----------
 
-export type Urgency = { level: "now" | "soon" | "can-wait"; reasons: ("failing" | "renovating" | "loan" | "priority")[] };
+export type Urgency = { level: "now" | "soon" | "can-wait"; reasons: ("shared" | "failing" | "renovating" | "loan" | "priority")[] };
 
 export function urgency(a: Answers): Urgency {
   const reasons: Urgency["reasons"] = [];
+  if (a.shared) reasons.push("shared");
   if (a.failing) reasons.push("failing");
   if (a.renovating) reasons.push("renovating");
   if (reasons.length > 0) return { level: "now", reasons };

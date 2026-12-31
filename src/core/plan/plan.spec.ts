@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { type Answers, calendarFile, estimateCost, fromParams, hawaiiDay, incomeLines, loanByPeriod, loanFit, monthlyPayment, planEvents, schedule, toParams, urgency } from "./model";
 
 const answers = (over: Partial<Answers> = {}): Answers => ({
-  island: "hawaii", priority: 1, bedrooms: 3, site: "unsure", renovating: false, failing: false, livesThere: true, tier: "low", timing: "now", ...over,
+  island: "hawaii", priority: 1, bedrooms: 3, site: "unsure", shared: false, renovating: false, failing: false, livesThere: true, tier: "low", timing: "now", ...over,
 });
 
 describe("estimating the cost", () => {
@@ -43,6 +43,7 @@ describe("the state loan", () => {
 });
 
 describe("how urgent it is", () => {
+  it("given a cesspool two homes share, says now", () => expect(urgency(answers({ shared: true })).level).toBe("now"));
   it("given a failing cesspool, says now", () => expect(urgency(answers({ failing: true })).level).toBe("now"));
   it("given Priority 3 and no trigger, says it can wait", () => expect(urgency(answers({ priority: 3 })).level).toBe("can-wait"));
 });

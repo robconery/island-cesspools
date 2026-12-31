@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Header } from "@/components/header";
 import { planById } from "@/billing/plans";
 import { wire } from "@/wiring";
 import { requireUser } from "../lib/session";
@@ -14,7 +13,6 @@ export default async function Dashboard() {
   const first = user.name?.split(" ")[0];
   return (
     <>
-      <Header signedIn email={user.email} />
       <main className="mx-auto max-w-5xl px-5 py-10">
         <h1 className="text-2xl font-semibold tracking-tight">{first ? `Hi, ${first}` : "Welcome"}</h1>
         <p className="mt-1 text-sm text-ink-2">

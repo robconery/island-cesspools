@@ -7,6 +7,8 @@ Every number the site shows. All checked 2026-12-31 (`FACTS_CHECKED` in `src/cor
 | Every cesspool must be upgraded, converted or connected to a sewer before January 1, 2050. The director may exempt a property for reasons such as small lot, steep land, poor soil or access. | [HRS 342D-72](https://data.capitol.hawaii.gov/hrscurrent/Vol06_Ch0321-0344/HRS0342D/HRS_0342D-0072.htm) |
 | A bill for a 2035 deadline (SB 542, 2025) did not pass. | [DOH FAQ](https://health.hawaii.gov/wastewater/home/general-info-and-faq/) |
 | Earlier upgrade triggers: a change that alters wastewater (bedroom, bathroom, kitchen), illness or nuisance, pumping more than twice in 12 months, more than one spill, discharge into groundwater. | [DOH FAQ](https://health.hawaii.gov/wastewater/home/general-info-and-faq/) |
+| Federal ban on cesspools serving more than one home, including a house with an ʻohana unit, since April 5, 2005. Single-family-only cesspools are excluded. | [EPA Region 9](https://www.epa.gov/uic/r9-lcc-ban) |
+| No sewer charge means an onsite system. The Wastewater Branch (808-586-4400) can check for a cesspool card by Tax Map Key. | [DOH](https://health.hawaii.gov/wastewater/?p=2906) |
 | Averages: 10 days state review, 25 days engineer response, 200 days construction. | [DOH FAQ](https://health.hawaii.gov/wastewater/home/general-info-and-faq/) |
 | Median about $40,000, up to about $70,000 (Hawaii Island). About 49,000 cesspools there. | [County task force, 2025](https://records.hawaiicounty.gov/WebLink/1/edoc/152993/Hawaii%20Island%20Cesspool%20Conversion%20Task%20Force%202025%20Report.pdf) |
 | $32,000 to $62,000 in total; engineering $3,500 to $5,500; permits $500 to $1,500. | [Golden Penny](https://goldenpenny808.com/hawaii-cesspool-conversion-guide/) |

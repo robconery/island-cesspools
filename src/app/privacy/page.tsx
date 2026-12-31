@@ -1,0 +1,23 @@
+import type { Metadata } from "next";
+import { wire } from "@/wiring";
+
+export const metadata: Metadata = { title: "Privacy", description: "What we keep when you use this site, who sees it and how to have it deleted.", alternates: { canonical: "/privacy" } };
+
+export default function PrivacyPage() {
+  return (
+    <main id="main" className="wrap flex-1 py-12 sm:py-20">
+      <h1 className="display">Privacy</h1>
+      <div className="prose mt-8 text-lg">
+        <p>You can read every guide and make a plan without telling us who you are.</p>
+        <h2>When you make a plan</h2>
+        <p>Your answers are kept in the link to your plan. Anyone you give that link to can see them, including the income range you picked. We don&apos;t put your name or address in it.</p>
+        <h2>When you ask for a contractor</h2>
+        <p>{wire().appName} keeps your name, email, phone number if you give one, island, need, timeline, notes and plan. We email you before we share them, and we share them with one licensed contractor or engineer at a time. That business may pay us for the introduction. You never do.</p>
+        <h2>How to have it deleted</h2>
+        <p>Reply to the confirmation email and ask. We will delete your request, and tell any contractor who received it.</p>
+        <h2>Services we use</h2>
+        <p>The site and its database run on Cloudflare. Our email goes through Resend. We don&apos;t use advertising trackers.</p>
+      </div>
+    </main>
+  );
+}

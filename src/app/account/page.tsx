@@ -1,4 +1,3 @@
-import { Header } from "@/components/header";
 import { PLANS, planById } from "@/billing/plans";
 import { wire } from "@/wiring";
 import { requireUser } from "../lib/session";
@@ -38,7 +37,6 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
 
   return (
     <>
-      <Header signedIn email={user.email} />
       <main className="mx-auto max-w-5xl px-5 py-10">
         <h1 className="text-2xl font-semibold tracking-tight">Account</h1>
         <p className="mt-1 text-sm text-ink-2">Signed in as {user.email}</p>
