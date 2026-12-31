@@ -5,6 +5,7 @@ import { D1CodeThrottle, D1Users } from "./adapters/d1/users";
 import { D1LeadCount, D1LeadWriter } from "./adapters/d1/leads";
 import { mailer } from "./adapters/email/mailer";
 import { appEnv, appName, secret, siteUrl } from "./adapters/env";
+import { AppsScriptLeadSheet } from "./adapters/google/leads-sheet";
 import { verifyStripeSignature } from "./adapters/stripe/signature";
 import { R2FileWriter, R2PublicFiles } from "./adapters/r2/files";
 import { StripeGateway } from "./adapters/stripe/stripe-gateway";
@@ -40,6 +41,7 @@ export function wire() {
   const subscriptions = new D1SubscriptionWriter(db);
   const users = new D1Users(db);
   const prices = priceIds();
+  const sheetUrl = secret("LEADS_SHEET_URL");
   const log = new ConsoleLogger();
   const files = new R2FileWriter(appEnv.FILES);
   // Better Auth is built the first time something asks for it, so pages that only
@@ -58,6 +60,7 @@ export function wire() {
     requestContractor: new RequestContractor({
       leads: new D1LeadWriter(db),
       count: new D1LeadCount(db),
+      sheet: sheetUrl ? new AppsScriptLeadSheet(sheetUrl) : null,
       mailer: mailer(),
       ids: new RandomIds(),
       clock: new SystemClock(),

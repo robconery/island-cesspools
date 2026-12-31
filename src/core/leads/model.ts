@@ -6,6 +6,7 @@ export const NEEDS = [
   { id: "quote", label: "Get a price first" },
   { id: "engineer", label: "Find an engineer" },
   { id: "failing", label: "My cesspool is failing" },
+  { id: "list", label: "Get information and a list of contractors" },
   { id: "unsure", label: "I'm not sure yet" },
 ] as const;
 export type NeedId = (typeof NEEDS)[number]["id"];
@@ -87,6 +88,24 @@ export function newLead(id: string, now: Date, i: LeadInput): Lead {
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const needLabel = (id: NeedId) => NEEDS.find((n) => n.id === id)?.label ?? id;
 const timelineLabel = (id: Timing) => TIMELINES.find((t) => t.id === id)?.label ?? id;
+
+const HAWAII_TIME = new Intl.DateTimeFormat("sv-SE", { timeZone: "Pacific/Honolulu", dateStyle: "short", timeStyle: "short" });
+
+/** One spreadsheet row, in the column order of docs/google/leads-sheet.gs. */
+export function sheetRow(lead: Lead, siteUrl: string): string[] {
+  return [
+    HAWAII_TIME.format(lead.createdAt),
+    lead.name,
+    lead.email,
+    lead.phone ?? "",
+    islandById(lead.island).name,
+    needLabel(lead.need),
+    timelineLabel(lead.timeline),
+    lead.notes ?? "",
+    lead.plan ? `${siteUrl}/plan/result?${lead.plan}` : "",
+    lead.id,
+  ];
+}
 
 /** The email that tells the site's owner about a new request. */
 export function ownerMail(lead: Lead, to: string, siteUrl: string): Mail {

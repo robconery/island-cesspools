@@ -1,22 +1,25 @@
 import { fromParams } from "../plan/model";
 import type { Clock, IdGen, Logger, Mailer } from "../shared/ports";
-import { homeownerMail, type LeadInput, MAX_PER_DAY, newLead, ownerMail, TooManyRequests } from "./model";
-import type { LeadCount, LeadWriter } from "./ports";
+import { homeownerMail, type Lead, type LeadInput, MAX_PER_DAY, newLead, ownerMail, sheetRow, TooManyRequests } from "./model";
+import type { LeadCount, LeadSheet, LeadWriter } from "./ports";
 
 /**
- * Saves a homeowner's request, emails it to the site's owner and confirms to the
- * homeowner. The request is saved first, so an email problem never loses it.
+ * Saves a homeowner's request, adds it to the owner's spreadsheet, emails the owner
+ * if an address is set and confirms to the homeowner. The request is saved first, so
+ * a Google or email problem never loses it.
  */
 export class RequestContractor {
   constructor(
     private readonly d: {
       leads: LeadWriter;
       count: LeadCount;
+      /** Null until LEADS_SHEET_URL is set. */
+      sheet: LeadSheet | null;
       mailer: Mailer;
       ids: IdGen;
       clock: Clock;
       log: Logger;
-      /** Where new requests go. Undefined until LEADS_TO is set. */
+      /** Gets an email about each request. Undefined when LEADS_TO is not set. */
       ownerEmail: string | undefined;
       siteUrl: string;
       appName: string;
@@ -32,9 +35,22 @@ export class RequestContractor {
 
     await this.d.leads.add(lead);
 
-    if (!this.d.ownerEmail) this.d.log.error("LEADS_TO is not set, so a request was saved but not emailed", { leadId: lead.id });
-    else if (!(await this.d.mailer.send(ownerMail(lead, this.d.ownerEmail, this.d.siteUrl)))) this.d.log.error("A request was saved but could not be emailed", { leadId: lead.id });
-    if (!(await this.d.mailer.send(homeownerMail(lead, this.d.siteUrl, this.d.appName)))) this.d.log.warn("A homeowner's confirmation could not be sent", { leadId: lead.id });
+    if (!this.d.sheet && !this.d.ownerEmail) this.d.log.error("Neither LEADS_SHEET_URL nor LEADS_TO is set, so nobody was told about a request", { leadId: lead.id });
+    await Promise.all([this.tellOwner(lead), this.addToSheet(lead), this.confirm(lead)]);
     return lead.id;
+  }
+
+  private async tellOwner(lead: Lead): Promise<void> {
+    if (!this.d.ownerEmail) return;
+    if (!(await this.d.mailer.send(ownerMail(lead, this.d.ownerEmail, this.d.siteUrl)))) this.d.log.error("A request was saved but could not be emailed", { leadId: lead.id });
+  }
+
+  private async addToSheet(lead: Lead): Promise<void> {
+    if (!this.d.sheet) return;
+    if (!(await this.d.sheet.add(sheetRow(lead, this.d.siteUrl)))) this.d.log.error("A request was saved but not added to the Google Sheet", { leadId: lead.id });
+  }
+
+  private async confirm(lead: Lead): Promise<void> {
+    if (!(await this.d.mailer.send(homeownerMail(lead, this.d.siteUrl, this.d.appName)))) this.d.log.warn("A homeowner's confirmation could not be sent", { leadId: lead.id });
   }
 }

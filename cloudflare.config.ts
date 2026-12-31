@@ -25,6 +25,7 @@ export default defineConfig({
       RESEND_API_KEY: bindings.secret(),
       MAIL_FROM: bindings.secret(),
       LEADS_TO: bindings.secret(),
+      LEADS_SHEET_URL: bindings.secret(),
       GITHUB_CLIENT_ID: bindings.secret(),
       GITHUB_CLIENT_SECRET: bindings.secret(),
       GOOGLE_CLIENT_ID: bindings.secret(),

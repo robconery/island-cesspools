@@ -92,7 +92,7 @@ export const lead = sqliteTable(
     email: text("email").notNull(),
     phone: text("phone"),
     island: text("island", { enum: ["hawaii", "maui", "oahu", "kauai", "molokai", "lanai"] }).notNull(),
-    need: text("need", { enum: ["convert", "quote", "engineer", "failing", "unsure"] }).notNull(),
+    need: text("need", { enum: ["convert", "quote", "engineer", "failing", "list", "unsure"] }).notNull(),
     timeline: text("timeline", { enum: ["now", "year", "few-years", "exploring"] }).notNull(),
     notes: text("notes"),
     plan: text("plan"),

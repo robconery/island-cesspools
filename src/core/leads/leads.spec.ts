@@ -8,12 +8,14 @@ const input = (over: Partial<LeadInput> = {}): LeadInput => ({
   name: "Kai", email: "Kai@Example.com", phone: "", island: "maui", need: "convert", timeline: "now", notes: "<b>hi</b>", plan: null, consent: true, ...over,
 });
 
-function setup({ sent = 0, mailWorks = true } = {}) {
+function setup({ sent = 0, mailWorks = true, sheetWorks = true } = {}) {
+  const rows: (readonly string[])[] = [];
   const saved: Lead[] = [];
   const mails: Mail[] = [];
   const command = new RequestContractor({
     leads: { add: async (l) => void saved.push(l) },
     count: { since: async () => sent },
+    sheet: { add: async (r) => (rows.push(r), sheetWorks) },
     mailer: { send: async (m) => (mails.push(m), mailWorks) },
     ids: { next: () => "lead-1" },
     clock: new FixedClock(new Date("2027-01-01T00:00:00Z")),
@@ -22,7 +24,7 @@ function setup({ sent = 0, mailWorks = true } = {}) {
     siteUrl: "https://site.example",
     appName: "Island Cesspools",
   });
-  return { saved, mails, command };
+  return { saved, mails, rows, command };
 }
 
 describe("asking for a contractor", () => {
@@ -41,6 +43,20 @@ describe("asking for a contractor", () => {
       const s = setup();
       await s.command.execute(input());
       expect(s.mails[0]?.html).not.toContain("<b>");
+    });
+  });
+  describe("given a request sent at 2 pm Hawaii time", () => {
+    it("adds a row to the sheet, dated in Hawaii", async () => {
+      const s = setup();
+      await s.command.execute(input());
+      expect(s.rows[0]?.slice(0, 3)).toEqual(["2026-12-31 14:00", "Kai", "kai@example.com"]);
+    });
+  });
+  describe("given the Google Sheet is down", () => {
+    it("still keeps the request", async () => {
+      const s = setup({ sheetWorks: false });
+      await s.command.execute(input());
+      expect(s.saved).toHaveLength(1);
     });
   });
   describe("given email is down", () => {

@@ -54,3 +54,8 @@
 **Status:** accepted
 **Decision:** No contractor names or links on the public site for now. Prices taken from a contractor say so without naming them; `docs/facts.md` keeps the source.
 **Why:** Rob does not want contractor names shown yet.
+
+## D-016 · 2026-12-31 · feature
+**Status:** accepted
+**Decision:** Each request is also added to a private Google Sheet, through an Apps Script web app on the sheet. The site keeps its own form and the database stays the main copy. The form gains "Get information and a list of contractors".
+**Why:** Rob wants requests in Google Sheets. The script needs no Google Cloud account or key. The daily limit and the contractor desk read the database. D-012 to D-015 are on the contractor branch.

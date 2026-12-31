@@ -101,6 +101,7 @@ More: [the idea pipeline](docs/guides/idea-pipeline.md) · [building with Codex 
 | [GitHub and Google sign-in](docs/guides/oauth.md) | Add the social sign-in buttons |
 | [Billing with Stripe](docs/guides/billing.md) | Plans, checkout, the portal, the webhook, and adding a plan |
 | [Files and uploads](docs/guides/storage.md) | Store uploads in R2 and serve them from `/files` |
+| [Requests in a Google Sheet](docs/guides/leads-sheet.md) | Send each homeowner request to a sheet |
 | [Deploy to Cloudflare](docs/guides/deploy.md) | First deploy, secrets, migrations and a custom domain |
 | [How the code is built](docs/guides/architecture.md) | Core, adapters, wiring, and where a new feature goes |
 | [Building with Codex or Claude Code](docs/guides/claude-code.md) | How to switch tools, maintain skills and review your app |

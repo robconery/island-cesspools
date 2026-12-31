@@ -4,6 +4,11 @@ export interface LeadWriter {
   add(lead: Lead): Promise<void>;
 }
 
+/** The owner's spreadsheet of requests. Answers false when the row was not added. */
+export interface LeadSheet {
+  add(row: readonly string[]): Promise<boolean>;
+}
+
 /** How many requests one address has sent since a time. */
 export interface LeadCount {
   since(email: string, from: Date): Promise<number>;

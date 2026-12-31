@@ -4,7 +4,7 @@ The readable scope, with research and Steve's review: https://claude.ai/artifact
 
 **Problem.** Homeowners must replace every cesspool in Hawaii before January 1, 2050. The rules, costs and loans are spread over many agency pages.
 **For.** Homeowners on all six islands (free). Licensed contractors and engineers (they pay for introductions).
-**Goal.** A request with name, email, need and timeline in Rob's inbox. People find the site through Google.
+**Goal.** A request with name, email, need and timeline in Rob's Google Sheet. People find the site through Google.
 
 ## Not building
 Homeowner accounts, contractor dashboard, lead auctions, reviews, chatbot, native app.
@@ -24,8 +24,8 @@ Ten questions, one per screen. The answers live in the link, never an address or
 - Given a plan, when the dates are added, then an all-day calendar file opens in Apple, Google or Outlook.
 
 ### Requests (`/request`, and at the end of a plan)
-- Given a complete request, then it is saved, emailed to `LEADS_TO` and confirmed to the homeowner.
-- Given email is down, then the request is still saved.
+- Given a complete request, then it is saved, added to a private Google Sheet, emailed to `LEADS_TO` if that is set, and confirmed to the homeowner.
+- Given Google or email is down, then the request is still saved.
 - Given no consent, or a fourth request in a day from one address, then it is refused with a plain message.
 
 ### Guides (`/guides`)
@@ -47,7 +47,7 @@ Requests: name, email, optional phone, island, need, timeline, notes, plan answe
 25 real requests, three businesses taking leads, one paid invoice.
 
 ## Open questions (Rob)
-1. The address requests should go to. (The domain is islandcesspool.info.)
+1. Who reads replies to the confirmation email? (Requests go to the Google Sheet. The domain is islandcesspool.info.)
 2. Which contractors or engineers can take the first leads on each island?
 3. Can someone share recent quotes to check the cost ranges?
 4. A lawyer's view on HRS 444-9.2 before the first sale.

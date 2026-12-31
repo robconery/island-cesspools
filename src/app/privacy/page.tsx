@@ -17,7 +17,7 @@ export default function PrivacyPage() {
         <h2>How to have it deleted</h2>
         <p>Reply to the confirmation email and ask. We will delete your request, and tell any contractor who received it.</p>
         <h2>Services we use</h2>
-        <p>The site and its database run on Cloudflare. Our email goes through Resend. We don&apos;t use advertising trackers.</p>
+        <p>The site and its database run on Cloudflare. Our email goes through Resend, and we keep a copy of each request in a private Google Sheet. We don&apos;t use advertising trackers.</p>
       </div>
     </main>
   );
