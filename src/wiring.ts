@@ -8,7 +8,7 @@ import { appEnv, appName, secret, siteUrl } from "./adapters/env";
 import { verifyStripeSignature } from "./adapters/stripe/signature";
 import { R2FileWriter, R2PublicFiles } from "./adapters/r2/files";
 import { StripeGateway } from "./adapters/stripe/stripe-gateway";
-import { UnavailableLookup } from "./adapters/geodata/unavailable-lookup";
+import { StateMapLookup } from "./adapters/geodata/state-map-lookup";
 import { ConsoleLogger, RandomIds, SystemClock } from "./adapters/system/system";
 import { FREE_PLAN, PLANS } from "./billing/plans";
 import { DeleteAccount, RemoveAvatar, RenameUser, SetAvatar } from "./core/account/commands";
@@ -54,7 +54,7 @@ export function wire() {
     log,
 
     // Homeowners
-    cesspoolLookup: new UnavailableLookup() as CesspoolLookup,
+    cesspoolLookup: new StateMapLookup() as CesspoolLookup,
     requestContractor: new RequestContractor({
       leads: new D1LeadWriter(db),
       count: new D1LeadCount(db),
