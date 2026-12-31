@@ -9,6 +9,7 @@ type AppEnv = {
   BETTER_AUTH_URL?: string;
   RESEND_API_KEY?: string;
   MAIL_FROM?: string;
+  LEADS_TO?: string;
   GITHUB_CLIENT_ID?: string;
   GITHUB_CLIENT_SECRET?: string;
   GOOGLE_CLIENT_ID?: string;
@@ -26,7 +27,10 @@ export function secret(name: Exclude<keyof AppEnv, "DB" | "FILES">): string | un
   return v ? v : undefined;
 }
 
-export const appName = () => secret("APP_NAME") ?? "Starter Kit";
+export const appName = () => secret("APP_NAME") ?? "Island Cesspools";
+
+/** Where the site lives, without a trailing slash. Set by BETTER_AUTH_URL. */
+export const siteUrl = () => (secret("BETTER_AUTH_URL") ?? "http://localhost:5173").replace(/\/+$/, "");
 
 /** True only under `bun run dev`. A production build can never turn on dev-only behaviour. */
 export const isDev = () => import.meta.env.DEV === true;

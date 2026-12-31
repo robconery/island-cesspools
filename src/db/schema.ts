@@ -79,3 +79,23 @@ export const subscription = sqliteTable(
   },
   (t) => [index("subscription_customer_idx").on(t.stripeCustomerId)],
 );
+
+// ---------- Leads ----------
+
+/** A homeowner's request to be put in touch with a contractor or engineer. */
+export const lead = sqliteTable(
+  "lead",
+  {
+    id: text("id").primaryKey(),
+    createdAt: ts("created_at").notNull(),
+    name: text("name").notNull(),
+    email: text("email").notNull(),
+    phone: text("phone"),
+    island: text("island", { enum: ["hawaii", "maui", "oahu", "kauai", "molokai", "lanai"] }).notNull(),
+    need: text("need", { enum: ["convert", "quote", "engineer", "failing", "unsure"] }).notNull(),
+    timeline: text("timeline", { enum: ["now", "year", "few-years", "exploring"] }).notNull(),
+    notes: text("notes"),
+    plan: text("plan"),
+  },
+  (t) => [index("lead_email_idx").on(t.email, t.createdAt)],
+);

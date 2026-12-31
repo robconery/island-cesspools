@@ -4,7 +4,7 @@
 # when its keys are set. Never commit .dev.vars.
 
 # The name shown in the header, emails and Stripe checkout.
-APP_NAME=Starter Kit
+APP_NAME=Island Cesspools
 
 # ---- Sessions (required, any long random string) ----
 # Make one with:  openssl rand -base64 32
@@ -18,7 +18,9 @@ BETTER_AUTH_URL=http://localhost:5173
 # Key: https://resend.com/api-keys   Domain: https://resend.com/domains
 RESEND_API_KEY=
 # A sender on a domain you verified in Resend.
-MAIL_FROM=Starter Kit <hello@example.com>
+MAIL_FROM=Island Cesspools <hello@example.com>
+# Where new homeowner requests go. Without it they are saved but not emailed.
+LEADS_TO=
 
 # ---- Sign in with GitHub (optional) ----
 # https://github.com/settings/developers -> New OAuth App

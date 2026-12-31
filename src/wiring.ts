@@ -2,16 +2,20 @@ import { drizzle } from "drizzle-orm/d1";
 import { createAuth, oauthProviders } from "./adapters/auth/auth";
 import { D1BillingSummary, D1SubscriptionLookup, D1SubscriptionWriter } from "./adapters/d1/billing";
 import { D1CodeThrottle, D1Users } from "./adapters/d1/users";
+import { D1LeadCount, D1LeadWriter } from "./adapters/d1/leads";
 import { mailer } from "./adapters/email/mailer";
-import { appEnv, appName, secret } from "./adapters/env";
+import { appEnv, appName, secret, siteUrl } from "./adapters/env";
 import { verifyStripeSignature } from "./adapters/stripe/signature";
 import { R2FileWriter, R2PublicFiles } from "./adapters/r2/files";
 import { StripeGateway } from "./adapters/stripe/stripe-gateway";
-import { ConsoleLogger, SystemClock } from "./adapters/system/system";
+import { UnavailableLookup } from "./adapters/geodata/unavailable-lookup";
+import { ConsoleLogger, RandomIds, SystemClock } from "./adapters/system/system";
 import { FREE_PLAN, PLANS } from "./billing/plans";
 import { DeleteAccount, RemoveAvatar, RenameUser, SetAvatar } from "./core/account/commands";
 import { RequestSignInCode } from "./core/auth/commands";
 import { ApplyStripeEvent, OpenBillingPortal, StartCheckout } from "./core/billing/commands";
+import { RequestContractor } from "./core/leads/commands";
+import type { CesspoolLookup } from "./core/lookup/queries";
 
 /** Plan id -> Stripe price id, for every plan whose price secret is set. */
 function priceIds(): Record<string, string> {
@@ -45,7 +49,23 @@ export function wire() {
 
   return {
     appName: appName(),
+    siteUrl: siteUrl(),
+    now: () => new SystemClock().now(),
     log,
+
+    // Homeowners
+    cesspoolLookup: new UnavailableLookup() as CesspoolLookup,
+    requestContractor: new RequestContractor({
+      leads: new D1LeadWriter(db),
+      count: new D1LeadCount(db),
+      mailer: mailer(),
+      ids: new RandomIds(),
+      clock: new SystemClock(),
+      log,
+      ownerEmail: secret("LEADS_TO"),
+      siteUrl: siteUrl(),
+      appName: appName(),
+    }),
 
     // Sign-in
     oauthProviders: oauthProviders(),
