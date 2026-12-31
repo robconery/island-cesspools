@@ -1,10 +1,10 @@
 # Plan
 
-## Sprint 1 · A homeowner gets a plan and can send a request · doing
+## Sprint 1 · A homeowner gets a plan and can send a request · done
 - [x] P-001 · Plan flow, result, calendar file, share link · done
 - [x] P-002 · Request form, saved lead, two emails · done
 - [x] P-003 · First five guides, sitemap, share image · done
-- [ ] P-004 · Address lookup behind `CesspoolLookup`, then an address question before the priority one · doing (separate thread)
+- [x] P-004 · Address lookup and address question · done
   - Given an address with a mapped cesspool nearby, then the plan shows its priority and asks the person to confirm it.
   - Given the map service is down, then the plan asks for the priority instead.
 

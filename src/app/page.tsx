@@ -10,8 +10,8 @@ const ISLAND_FACTS: Record<(typeof ISLANDS)[number]["id"], string> = {
   maui: "Over 12,000 cesspools. The state loan is the main help open now.",
   oahu: "The city adds up to $50,000 for some Priority 1 homes.",
   kauai: "The county's $20,000 grants closed on October 23, 2026.",
-  molokai: "Part of Maui County. The state cesspool map leaves it out.",
-  lanai: "Part of Maui County, and uses its income limits.",
+  molokai: "Part of Maui County. The state map here dates from 2010.",
+  lanai: "No public cesspool map covers it, but the 2050 law does.",
 };
 
 export default function Home() {

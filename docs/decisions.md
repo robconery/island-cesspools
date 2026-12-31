@@ -34,3 +34,13 @@
 **Status:** accepted
 **Decision:** Drawn artwork for now, no stock photographs. The starter's sign-in pages stay but are not linked.
 **Why:** No Hawaii photographs were available to the build. Sign-in is for the private lead list in sprint 3.
+
+## D-008 · 2026-12-31 · bug
+**Status:** accepted
+**Decision:** The Resend mailer wraps `fetch` instead of holding it bare.
+**Why:** Workers throws "Illegal invocation" otherwise, so no email would send in production. Found by the lookup work.
+
+## D-009 · 2026-12-31 · feature
+**Status:** accepted
+**Decision:** The address lookup uses the US Census geocoder and the state map. The person confirms their parcel, and can always skip.
+**Why:** Both are free and official. The map points can be a neighbor's, and the geocoder misses some addresses.

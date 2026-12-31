@@ -28,6 +28,7 @@ export function Footer() {
             <li><Link href="/privacy" className="flex min-h-11 items-center text-base hover:underline">Privacy</Link></li>
           </ul>
         </nav>
+        <p className="text-base text-lagoon sm:col-span-3">Cesspool map data: Hawaiʻi Cesspool Prioritization Tool by Shuler, Mezzacapo, Renteria and others, University of Hawaiʻi, through the Hawaiʻi Statewide GIS Program. It does not replace a site survey.</p>
       </div>
     </footer>
   );

@@ -4,17 +4,13 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { type Answers, incomeLines, ISLANDS, type IslandId, toParams } from "@/core/plan/model";
 import { money } from "../lib/format";
+import { lookUpAddress } from "./actions";
+import { AddressStep } from "./address-step";
 
 type Draft = Partial<Omit<Answers, "priority">> & { priority?: Answers["priority"]; people: number };
 type Choice<T> = { value: T; label: string; hint?: string };
 
 const YES_NO: Choice<boolean>[] = [{ value: true, label: "Yes" }, { value: false, label: "No" }];
-const PRIORITY: Choice<Answers["priority"]>[] = [
-  { value: 1, label: "Priority 1", hint: "The highest risk to water and reefs" },
-  { value: 2, label: "Priority 2", hint: "Medium risk" },
-  { value: 3, label: "Priority 3", hint: "Lower risk" },
-  { value: null, label: "I don't know", hint: "Your plan will show how to find out" },
-];
 const SITE: Choice<Answers["site"]>[] = [
   { value: "easy", label: "Flat, with deep soil", hint: "And room for a truck to reach the yard" },
   { value: "hard", label: "Rocky, steep, small or near the shore", hint: "Lava rock and tight lots cost more to dig" },
@@ -91,9 +87,8 @@ export function PlanSteps({ initialIsland }: { initialIsland: IslandId | null })
       <Choices name="island" value={draft.island} onPick={(island) => next({ island })} two options={ISLANDS.map((i) => ({ value: i.id, label: i.name }))} />
     </>,
     <>
-      {title("Do you know its priority level?")}
-      <Hint>The University of Hawaiʻi ranks cesspool areas by risk. It affects which loans are open to you. <a className="link" href="https://seagrant.soest.hawaii.edu/cesspools-tool/" target="_blank" rel="noreferrer">Look it up on the map</a></Hint>
-      <Choices name="priority" value={draft.priority} onPick={(priority) => next({ priority })} options={PRIORITY} />
+      {title("Where is the house?")}
+      <AddressStep key={draft.island} island={draft.island ?? "hawaii"} lookUp={lookUpAddress} onDone={(priority) => next({ priority })} />
     </>,
     <>
       {title("How many bedrooms?")}

@@ -31,8 +31,11 @@ Ten questions, one per screen. The answers live in the link, never an address or
 ### Guides (`/guides`)
 Each has a short answer, sources and a checked date.
 
-### Address lookup (not connected yet)
-Contract: `src/core/lookup/queries.ts`. Until then the plan asks for the priority level and links to the University of Hawaii map.
+### Address lookup (question 2 of the plan)
+Takes a street address or parcel number. Uses the US Census geocoder and the state's map (`src/adapters/geodata/`).
+- Given mapped cesspools nearby, then the person picks theirs and the plan uses its area's priority.
+- Given nothing mapped, no such address, or a service that is down, then the plan says which and carries on.
+- Given Lanai, then the plan explains that no public map covers it.
 
 ## Money
 Leads are sold by hand, one or two licensed businesses per island, three free and then a flat price ($100 to test, unproven). Paid contractors never affect guides or estimates.

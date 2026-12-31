@@ -11,6 +11,7 @@ export default function PrivacyPage() {
         <p>You can read every guide and make a plan without telling us who you are.</p>
         <h2>When you make a plan</h2>
         <p>Your answers are kept in the link to your plan. Anyone you give that link to can see them, including the income range you picked. We don&apos;t put your name or address in it.</p>
+        <p>If you look up an address, we send it to the US Census Bureau to find it on the map, then ask the State of Hawaii&apos;s map which cesspools are nearby. We don&apos;t save or log the address.</p>
         <h2>When you ask for a contractor</h2>
         <p>{wire().appName} keeps your name, email, phone number if you give one, island, need, timeline, notes and plan. We email you before we share them, and we share them with one licensed contractor or engineer at a time. That business may pay us for the introduction. You never do.</p>
         <h2>How to have it deleted</h2>

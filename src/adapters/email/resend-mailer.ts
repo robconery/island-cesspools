@@ -10,7 +10,8 @@ export class ResendMailer implements Mailer {
   constructor(
     private readonly apiKey: string,
     private readonly from: string,
-    private readonly fetcher: typeof fetch = fetch,
+    // Wrapped because Workers refuses a bare `fetch` called as a method.
+    private readonly fetcher: typeof fetch = (input, init) => fetch(input, init),
   ) {}
 
   async send(mail: Mail): Promise<boolean> {

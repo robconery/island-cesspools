@@ -92,7 +92,7 @@ export default async function ResultPage({ searchParams }: { searchParams: Promi
           <div className="mt-4 max-w-2xl text-lg text-ink-2">
             {fit === "phase-1" && <p>You may qualify for the state loan now. It also asks for a rural area, a credit score of 600 or more, and property taxes paid up to date. Homesteads on Hawaiian Home Lands are not included yet.</p>}
             {fit === "phase-2" && <p>{today < LOAN_PHASE_2 ? `The state loan opens to higher incomes on ${day(LOAN_PHASE_2)}, if money is left.` : "The state loan is open to higher incomes while money is left."} There is no subsidy at this level, and the income limit is $400,000.</p>}
-            {fit === "need-more" && <p>You may qualify for the state loan. It covers rural Priority 1 and 2 cesspools, and the terms depend on income. {a.priority === null && <a className="link" href={MAP} target="_blank" rel="noreferrer">Find your priority level</a>}</p>}
+            {fit === "need-more" && <p>You may qualify for the state loan. It covers rural Priority 1 and 2 cesspools, and the terms depend on income. {(a.island === "molokai" || a.island === "lanai") && a.priority === null && `${island.name} has no priority ranking, so ask the program how it treats your area. `}{a.priority === null && a.island !== "molokai" && a.island !== "lanai" && <a className="link" href={MAP} target="_blank" rel="noreferrer">Find your priority level</a>}</p>}
             {fit === "not-now" && <p>{a.livesThere ? "The state loan covers Priority 1 and 2 cesspools for now, so yours is not included yet." : "The state loan is only for owners who live in the house, so it doesn't fit this one."}</p>}
           </div>
 
