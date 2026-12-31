@@ -7,7 +7,7 @@ export default function Page() {
   return (
     <Guide
       slug="cost"
-      sources={[SOURCES.county, SOURCES.golden, SOURCES.general, SOURCES.units, SOURCES.faq]}
+      sources={[SOURCES.county, SOURCES.general, SOURCES.units, SOURCES.faq]}
       answer={<p>Expect about $40,000 for a typical house. Published prices for a single system run from $32,000 to about $70,000, and your lot decides where you land.</p>}
     >
       <h2>What the money pays for</h2>
@@ -20,7 +20,7 @@ export default function Page() {
           <tr><td><strong>Whole project</strong></td><td><strong>$32,000 to $62,000</strong></td></tr>
         </tbody>
       </table>
-      <p>These come from one Oʻahu contractor. Hawaiʻi County&apos;s 2025 task force found a median near $40,000 on Hawaiʻi Island, with some projects reaching about $70,000. You may see older reports that say $10,000 to $20,000. Prices have moved a long way since those were written.</p>
+      <p>These come from the prices one licensed Oʻahu contractor publishes. Hawaiʻi County&apos;s 2025 task force found a median near $40,000 on Hawaiʻi Island, with some projects reaching about $70,000. You may see older reports that say $10,000 to $20,000. Prices have moved a long way since those were written.</p>
 
       <h2>What pushes the price up</h2>
       <ul>
