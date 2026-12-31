@@ -4,7 +4,7 @@ import type { IslandId } from "../../core/plan/model";
 import { StateMapLookup } from "./state-map-lookup";
 
 type Answer = object | number | "hang";
-type Answers = { geocoder?: Answer; ranked?: Answer; tracts?: Answer; molokai?: Answer };
+type Answers = { geocoder?: Answer; ranked?: Answer; tracts?: Answer; molokai?: Answer; parcels?: Answer };
 
 const placed = (...points: [string, number, number][]) => ({
   result: { addressMatches: points.map(([matchedAddress, x, y]) => ({ matchedAddress, coordinates: { x, y } })) },
@@ -33,13 +33,13 @@ class FakeServices {
     if (url.pathname.endsWith("/32/query")) return this.answers.ranked ?? NOTHING;
     if (url.pathname.endsWith("/35/query")) return this.answers.tracts ?? NOTHING;
     if (url.pathname.endsWith("/23/query")) return this.answers.molokai ?? NOTHING;
+    if (url.pathname.endsWith("/MapServer/25/query")) return this.answers.parcels ?? { count: 0 };
     return 404;
   }
 }
 
 const HILO: [string, number, number] = ["1 TEST ST, HILO, HI, 96720", -155.09, 19.72];
 const MOLOKAI: [string, number, number] = ["1 TEST ST, KAUNAKAKAI, HI, 96748", -157.02, 21.09];
-const LANAI: [string, number, number] = ["1 TEST ST, LANAI CITY, HI, 96763", -156.92, 20.83];
 
 describe("looking up cesspools near an address", () => {
   let services: FakeServices;
@@ -91,9 +91,14 @@ describe("looking up cesspools near an address", () => {
     it("then it is not found", () => expect(result.status).toBe("not-found"));
   });
 
-  describe("given the same street on two islands", () => {
-    beforeEach(() => lookUp({ geocoder: placed(HILO, MOLOKAI) }, "molokai"));
-    it("then the chosen island wins", () => expect(result).toHaveProperty("addressLabel", MOLOKAI[0]));
+  describe("given the only match is on another island", () => {
+    beforeEach(() => lookUp({ geocoder: placed(HILO) }, "molokai"));
+    it("then it is not found", () => expect(result.status).toBe("not-found"));
+  });
+
+  describe("given the geocoder answers with a different house number", () => {
+    beforeEach(() => lookUp({ geocoder: placed(HILO) }, "hawaii", "15-1 Test St, Hilo"));
+    it("then it is not found", () => expect(result.status).toBe("not-found"));
   });
 
   describe("given an address on Molokai", () => {
@@ -105,7 +110,46 @@ describe("looking up cesspools near an address", () => {
   });
 
   describe("given an address on Lanai, which no map covers", () => {
-    beforeEach(() => lookUp({ geocoder: placed(LANAI) }, "lanai"));
+    beforeEach(() => lookUp({}, "lanai"));
+    it("then the lookup is unavailable", () => expect(result.status).toBe("unavailable"));
+    it("then the address is sent nowhere", () => expect(services.asked).toHaveLength(0));
+  });
+
+  describe("given a parcel number with a mapped cesspool", () => {
+    beforeEach(() => lookUp({ ranked: { features: [cesspool(322000001, 8, -155.09, 19.72)] }, tracts: { features: [rank(8, 2)] } }, "hawaii", "3-2-2-000-001"));
+    it("then that parcel is the match", () =>
+      expect(result).toEqual({
+        status: "found",
+        addressLabel: "Parcel 3-2-2-000-001",
+        matches: [{ tmk: "322000001", island: "hawaii", priority: 2, distanceMeters: 0 }],
+      }));
+  });
+
+  describe("given a real parcel with no mapped cesspool", () => {
+    beforeEach(() => lookUp({ parcels: { count: 1 } }, "hawaii", "3-2-2-000-009"));
+    it("then it is found with no matches", () => expect(matches()).toEqual([]));
+    it("then it is not reported as missing", () => expect(result.status).toBe("found"));
+  });
+
+  describe("given a parcel number that does not exist", () => {
+    beforeEach(() => lookUp({}, "hawaii", "3-9-9-999-999"));
+    it("then it is not found", () => expect(result.status).toBe("not-found"));
+  });
+
+  for (const [typed, island, where] of [
+    ["TMK: (2) 5-3-001:001", "maui", "tmk = 253001001 AND class_iv > 0"],
+    ["5-3-001-001", "molokai", "tmk = 253001001 AND class_iv > 0"],
+    ["2220000010000", "hawaii", "tmk = 222000001"],
+    ["220000010000", "hawaii", "tmk = 322000001"],
+  ] as const) {
+    describe(`given someone on ${island} types "${typed}"`, () => {
+      beforeEach(() => lookUp({}, island, typed));
+      it(`then the map is asked for ${where}`, () => expect(services.asked[0].searchParams.get("where")).toBe(where));
+    });
+  }
+
+  describe("given a Lanai parcel number", () => {
+    beforeEach(() => lookUp({}, "maui", "2-4-9-001-001"));
     it("then the lookup is unavailable", () => expect(result.status).toBe("unavailable"));
   });
 
