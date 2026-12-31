@@ -10,6 +10,7 @@ type AppEnv = {
   RESEND_API_KEY?: string;
   MAIL_FROM?: string;
   LEADS_TO?: string;
+  ANTHROPIC_API_KEY?: string;
   GITHUB_CLIENT_ID?: string;
   GITHUB_CLIENT_SECRET?: string;
   GOOGLE_CLIENT_ID?: string;

@@ -29,7 +29,9 @@ export async function sendRequest(_: LeadFormState, form: FormData): Promise<Lea
   // People never see this field. Something that fills it in is a robot, and is told nothing.
   if (text("website")) return { status: "sent" };
   try {
-    await wire().requestContractor.execute({ ...values, plan: text("plan") || null });
+    const app = wire();
+    const leadId = await app.requestContractor.execute({ ...values, plan: text("plan") || null });
+    app.later(app.suggestMatches.execute({ leadId }).catch((err: unknown) => app.log.error("Matching failed for a request", { leadId, error: err instanceof Error ? err.name : "unknown" })));
     return { status: "sent" };
   } catch (err) {
     if (err instanceof InvalidLead) return { status: "error", message: err.message, fields: err.fields, values };

@@ -1,8 +1,13 @@
+import { waitUntil } from "cloudflare:workers";
 import { drizzle } from "drizzle-orm/d1";
+import { ClaudeRequestReader, NoRequestReader } from "./adapters/ai/claude-request-reader";
 import { createAuth, oauthProviders } from "./adapters/auth/auth";
 import { D1BillingSummary, D1SubscriptionLookup, D1SubscriptionWriter } from "./adapters/d1/billing";
 import { D1CodeThrottle, D1Users } from "./adapters/d1/users";
+import { D1ContractorDesk, D1ContractorLookup, D1ContractorWriter } from "./adapters/d1/contractors";
 import { D1LeadCount, D1LeadWriter } from "./adapters/d1/leads";
+import { D1MatchCandidates, D1MatchLookup, D1MatchPage, D1MatchWriter, D1RequestDesk } from "./adapters/d1/matches";
+import { D1ReviewDesk, D1ReviewLookup, D1ReviewWriter } from "./adapters/d1/reviews";
 import { mailer } from "./adapters/email/mailer";
 import { appEnv, appName, secret, siteUrl } from "./adapters/env";
 import { verifyStripeSignature } from "./adapters/stripe/signature";
@@ -14,7 +19,10 @@ import { FREE_PLAN, PLANS } from "./billing/plans";
 import { DeleteAccount, RemoveAvatar, RenameUser, SetAvatar } from "./core/account/commands";
 import { RequestSignInCode } from "./core/auth/commands";
 import { ApplyStripeEvent, OpenBillingPortal, StartCheckout } from "./core/billing/commands";
+import { SaveContractor } from "./core/contractors/commands";
 import { RequestContractor } from "./core/leads/commands";
+import { AskForReview, ChooseBusiness, SendMatches, SuggestMatches } from "./core/matching/commands";
+import { DecideReview, LeaveReview } from "./core/reviews/commands";
 import type { CesspoolLookup } from "./core/lookup/queries";
 
 /** Plan id -> Stripe price id, for every plan whose price secret is set. */
@@ -42,6 +50,11 @@ export function wire() {
   const prices = priceIds();
   const log = new ConsoleLogger();
   const files = new R2FileWriter(appEnv.FILES);
+  const aiKey = secret("ANTHROPIC_API_KEY");
+  const matchLookup = new D1MatchLookup(db);
+  const matches = new D1MatchWriter(db);
+  const reviews = new D1ReviewWriter(db);
+  const site = { siteUrl: siteUrl(), appName: appName() };
   // Better Auth is built the first time something asks for it, so pages that only
   // need the app's name don't pay for it.
   let built: ReturnType<typeof createAuth> | undefined;
@@ -66,6 +79,23 @@ export function wire() {
       siteUrl: siteUrl(),
       appName: appName(),
     }),
+
+    // Matching. Everything here is private: the owner's desk, or a homeowner's own link.
+    /** Runs after the response has gone, so nobody waits for the AI. */
+    later: (work: Promise<unknown>) => waitUntil(work),
+    /** The one address that may open the desk. */
+    ownerEmail: secret("LEADS_TO")?.toLowerCase(),
+    suggestMatches: new SuggestMatches({ reader: aiKey ? new ClaudeRequestReader(aiKey, log) : new NoRequestReader(), candidates: new D1MatchCandidates(db), lookup: matchLookup, matches, clock: new SystemClock() }),
+    sendMatches: new SendMatches({ ...site, lookup: matchLookup, matches, mailer: mailer(), ids: new RandomIds(), clock: new SystemClock() }),
+    chooseBusiness: new ChooseBusiness({ lookup: matchLookup, matches, mailer: mailer(), clock: new SystemClock(), log, ownerEmail: secret("LEADS_TO"), siteUrl: siteUrl() }),
+    askForReview: new AskForReview({ ...site, lookup: matchLookup, mailer: mailer() }),
+    leaveReview: new LeaveReview({ matches: matchLookup, lookup: new D1ReviewLookup(db), reviews, ids: new RandomIds(), clock: new SystemClock() }),
+    decideReview: new DecideReview({ reviews }),
+    saveContractor: new SaveContractor({ contractors: new D1ContractorWriter(db), lookup: new D1ContractorLookup(db), clock: new SystemClock() }),
+    matchPage: new D1MatchPage(db),
+    requestDesk: new D1RequestDesk(db),
+    contractorDesk: new D1ContractorDesk(db),
+    reviewDesk: new D1ReviewDesk(db),
 
     // Sign-in
     oauthProviders: oauthProviders(),

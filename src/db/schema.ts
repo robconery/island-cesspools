@@ -1,4 +1,4 @@
-import { sqliteTable, text, integer, index } from "drizzle-orm/sqlite-core";
+import { sqliteTable, text, integer, index, primaryKey, uniqueIndex } from "drizzle-orm/sqlite-core";
 
 const ts = (name: string) => integer(name, { mode: "timestamp_ms" });
 
@@ -96,6 +96,65 @@ export const lead = sqliteTable(
     timeline: text("timeline", { enum: ["now", "year", "few-years", "exploring"] }).notNull(),
     notes: text("notes"),
     plan: text("plan"),
+    /** The secret in the homeowner's link to their matches. Null until matches are sent. */
+    matchToken: text("match_token"),
+    /** One line from the AI for the site's owner. */
+    summary: text("summary"),
   },
-  (t) => [index("lead_email_idx").on(t.email, t.createdAt)],
+  (t) => [index("lead_email_idx").on(t.email, t.createdAt), uniqueIndex("lead_match_token_idx").on(t.matchToken)],
+);
+
+// ---------- Contractors ----------
+
+type Island = "hawaii" | "maui" | "oahu" | "kauai" | "molokai" | "lanai";
+type Service = "septic" | "aerobic" | "sewer" | "closure" | "pumping" | "design";
+
+/** A contractor or engineer. Never shown on the public site. Offered to homeowners only once license_checked_on is set. */
+export const contractor = sqliteTable("contractor", {
+  id: text("id").primaryKey(),
+  name: text("name").notNull(),
+  kind: text("kind", { enum: ["contractor", "engineer"] }).notNull(),
+  islands: text("islands", { mode: "json" }).$type<Island[]>().notNull(),
+  services: text("services", { mode: "json" }).$type<Service[]>().notNull(),
+  licenseNumber: text("license_number"),
+  licenseClass: text("license_class", { enum: ["A", "C-9", "C-37", "C-37a", "C-43", "PE"] }),
+  licenseCheckedOn: text("license_checked_on"),
+  phone: text("phone"),
+  website: text("website"),
+  about: text("about"),
+  leadEmail: text("lead_email"),
+  hidden: integer("hidden", { mode: "boolean" }).notNull().default(false),
+  privateNote: text("private_note"),
+});
+
+/** A business that fits a request. The homeowner sees it once sent_at is set, and is introduced at chosen_at. */
+export const match = sqliteTable(
+  "match",
+  {
+    leadId: text("lead_id").notNull().references(() => lead.id, { onDelete: "cascade" }),
+    contractorId: text("contractor_id").notNull().references(() => contractor.id, { onDelete: "cascade" }),
+    position: integer("position").notNull(),
+    foundAt: ts("found_at").notNull(),
+    sentAt: ts("sent_at"),
+    chosenAt: ts("chosen_at"),
+  },
+  (t) => [primaryKey({ columns: [t.leadId, t.contractorId] }), index("match_contractor_idx").on(t.contractorId)],
+);
+
+/** A review from a homeowner we introduced. */
+export const review = sqliteTable(
+  "review",
+  {
+    id: text("id").primaryKey(),
+    leadId: text("lead_id").notNull().references(() => lead.id, { onDelete: "cascade" }),
+    contractorId: text("contractor_id").notNull().references(() => contractor.id, { onDelete: "cascade" }),
+    island: text("island", { enum: ["hawaii", "maui", "oahu", "kauai", "molokai", "lanai"] }).notNull(),
+    rating: integer("rating").notNull(),
+    text: text("text").notNull(),
+    name: text("name").notNull(),
+    createdAt: ts("created_at").notNull(),
+    status: text("status", { enum: ["waiting", "published", "removed"] }).notNull().default("waiting"),
+    removedFor: text("removed_for"),
+  },
+  (t) => [uniqueIndex("review_once_idx").on(t.leadId, t.contractorId), index("review_contractor_idx").on(t.contractorId, t.status)],
 );

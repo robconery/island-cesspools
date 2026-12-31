@@ -20,7 +20,13 @@ RESEND_API_KEY=
 # A sender on a domain you verified in Resend.
 MAIL_FROM=Island Cesspools <hello@example.com>
 # Where new homeowner requests go. Without it they are saved but not emailed.
+# Signing in with this address also opens the private desk at /desk.
 LEADS_TO=
+
+# ---- AI matching (optional) ----
+# Reads each request and works out who fits. Without it, matching goes by the need they picked.
+# Key: https://platform.claude.com/settings/keys
+ANTHROPIC_API_KEY=
 
 # ---- Sign in with GitHub (optional) ----
 # https://github.com/settings/developers -> New OAuth App

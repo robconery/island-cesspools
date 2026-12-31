@@ -15,6 +15,13 @@
       "when": 1798680935135,
       "tag": "0001_fresh_killraven",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1798682242773,
+      "tag": "0002_contractors",
+      "breakpoints": true
     }
   ]
 }
