@@ -44,3 +44,13 @@
 **Status:** accepted
 **Decision:** The address lookup uses the US Census geocoder and the state map. The person confirms their parcel, and can always skip.
 **Why:** Both are free and official. The map points can be a neighbor's, and the geocoder misses some addresses.
+
+## D-010 · 2026-12-31 · deploy
+**Status:** accepted
+**Decision:** The site goes live at islandcesspool.info. Rob approved merging to `main` and deploying.
+**Why:** Rob bought the domain and asked for the first site to be pushed.
+
+## D-011 · 2026-12-31 · spec
+**Status:** accepted
+**Decision:** No contractor names or links on the public site for now. Prices taken from a contractor say so without naming them; `docs/facts.md` keeps the source.
+**Why:** Rob does not want contractor names shown yet.

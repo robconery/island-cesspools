@@ -80,7 +80,7 @@ export default async function ResultPage({ searchParams }: { searchParams: Promi
             </dl>
             <p className="mt-5 text-base text-ink-2">
               {a.site === "hard" ? "Rock, slopes and tight lots push the price toward the top. The engineer may ask for an aerobic unit, which also needs a service contract. " : ""}
-              Based on the <a className="link" href="https://records.hawaiicounty.gov/WebLink/1/edoc/152993/Hawaii%20Island%20Cesspool%20Conversion%20Task%20Force%202025%20Report.pdf">2025 county task force report</a> and <a className="link" href="https://goldenpenny808.com/hawaii-cesspool-conversion-guide/">one Oʻahu contractor&apos;s ranges</a>. How the range shifts with your lot is our estimate. <Link className="link" href="/guides/cost">How costs work</Link>
+              Based on the <a className="link" href="https://records.hawaiicounty.gov/WebLink/1/edoc/152993/Hawaii%20Island%20Cesspool%20Conversion%20Task%20Force%202025%20Report.pdf">2025 county task force report</a> and one licensed Oʻahu contractor&apos;s published prices. How the range shifts with your lot is our estimate. <Link className="link" href="/guides/cost">How costs work</Link>
             </p>
           </div>
         </div>

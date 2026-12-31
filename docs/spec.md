@@ -47,7 +47,7 @@ Requests: name, email, optional phone, island, need, timeline, notes, plan answe
 25 real requests, three businesses taking leads, one paid invoice.
 
 ## Open questions (Rob)
-1. Domain, and the address requests should go to.
+1. The address requests should go to. (The domain is islandcesspool.info.)
 2. Which contractors or engineers can take the first leads on each island?
 3. Can someone share recent quotes to check the cost ranges?
 4. A lawyer's view on HRS 444-9.2 before the first sale.

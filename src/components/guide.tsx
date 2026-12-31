@@ -74,7 +74,6 @@ export const SOURCES = {
   allowed: { name: "Department of Health, allowed systems", url: "https://health.hawaii.gov/wastewater/home/allowediws/" },
   loan: { name: "Hawaii Green Infrastructure Authority, cesspool loan program", url: "https://gems.hawaii.gov/cclp/" },
   county: { name: "Hawaii County cesspool task force report, 2025", url: "https://records.hawaiicounty.gov/WebLink/1/edoc/152993/Hawaii%20Island%20Cesspool%20Conversion%20Task%20Force%202025%20Report.pdf" },
-  golden: { name: "Golden Penny Sanitation, a contractor's cost guide", url: "https://goldenpenny808.com/hawaii-cesspool-conversion-guide/" },
   epa: { name: "EPA, large-capacity cesspool ban", url: "https://www.epa.gov/uic/r9-lcc-ban" },
   tool: { name: "University of Hawaii, cesspool prioritization tool", url: "https://seagrant.soest.hawaii.edu/cesspools-tool/" },
   toolReport: { name: "How the prioritization tool works, 2024 report", url: "https://health.hawaii.gov/wastewater/files/2026/02/prioritizationtoolreport_V3_2024.pdf" },
