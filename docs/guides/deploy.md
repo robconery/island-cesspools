@@ -34,7 +34,7 @@ In the commands below, `<your-app-name>` is the `name` you set in `cloudflare.co
    STRIPE_WEBHOOK_SECRET=
    STRIPE_PRICE_PRO=
    ```
-   Leave out the ones you don't use yet. Use a new `BETTER_AUTH_SECRET`, not the one from `.dev.vars`. `BETTER_AUTH_URL` has no trailing slash. If you don't have a domain yet, deploy once, then set it to your `*.workers.dev` URL (see step 6).
+   Include every secret declared in `cloudflare.config.ts`, with nothing after the `=` for the ones you don't use yet. The first deploy fails if one is missing. Use a new `BETTER_AUTH_SECRET`, not the one from `.dev.vars`. `BETTER_AUTH_URL` has no trailing slash. If you don't have a domain yet, deploy once, then set it to your `*.workers.dev` URL (see step 6).
 
 3. **Build and deploy:**
    ```bash

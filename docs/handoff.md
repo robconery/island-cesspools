@@ -1,7 +1,7 @@
 # Project handoff
 
-**Step:** sprint 1 is done and on `main`. It is approved to go live at islandcesspool.info but not deployed.
-**Checks:** typecheck, lint, architecture, tests and the production build pass. The full flow was walked in a browser at iPhone size.
-**Next:** deploy with `docs/guides/deploy.md` (needs Cloudflare and Resend access and `LEADS_SHEET_URL`), then test the address lookup and a real lead email on the live site, then sprint 2. No contractor names on the site (D-011).
-**Before launch:** set `BETTER_AUTH_URL` to `https://islandcesspool.info`, plus `RESEND_API_KEY`, `MAIL_FROM` (an inbox someone reads) and `LEADS_SHEET_URL` (`docs/guides/leads-sheet.md`). `LEADS_TO` is optional for requests, but the contractor desk needs it. Recheck `docs/facts.md`. Run the `harden` skill.
+**Step:** sprint 1 is live at https://islandcesspool.info (deployed from `main` at 5a2a17b on 2026-12-31).
+**Checks:** typecheck, lint, architecture, tests and the production build pass. On the live site, at iPhone size: the address lookup, a parcel lookup, and a request that was saved and emailed to the owner and the homeowner.
+**Next:** set `LEADS_SHEET_URL` on the Worker (`docs/guides/leads-sheet.md`), send a test request, then sprint 2. No contractor names on the site (D-011).
+**Still to do:** recheck `docs/facts.md` and run the `harden` skill. Neither was done before the first deploy.
 **Open questions:** end of `docs/spec.md`.
