@@ -113,3 +113,42 @@ export function newContractor(id: string | null, i: ContractorInput, today: stri
     hidden: i.hidden, privateNote: t(i.privateNote),
   };
 }
+
+type Column = "name" | "kind" | "islands" | "services" | "licenseNumber" | "licenseClass" | "phone" | "website" | "about" | "leadEmail" | "privateNote";
+
+/** Splits CSV text into rows. Quoted cells may hold commas, line breaks and doubled quotes. */
+function csvRows(text: string): string[][] {
+  const rows: string[][] = [[]];
+  let cell = "", quoted = false;
+  const src = text.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
+  const endCell = () => { rows.at(-1)?.push(cell); cell = ""; };
+  for (let n = 0; n < src.length; n++) {
+    const ch = src.charAt(n);
+    if (quoted) {
+      if (ch !== '"') cell += ch;
+      else if (src[n + 1] === '"') { cell += ch; n++; }
+      else quoted = false;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ",") endCell();
+    else if (ch === "\n") { endCell(); rows.push([]); }
+    else cell += ch;
+  }
+  endCell();
+  return rows.filter((r) => r.some((c) => c.trim()));
+}
+
+/** Reads a contractor spreadsheet saved as CSV. Licenses always come in unchecked. Throws InvalidContractor naming the row at fault. */
+export function contractorsFromCsv(text: string, today: string): Contractor[] {
+  const [head, ...rows] = csvRows(text);
+  const at = (c: Column) => head?.findIndex((h) => h.trim().toLowerCase() === c.toLowerCase()) ?? -1;
+  if (!head || at("name") < 0 || at("kind") < 0 || at("islands") < 0) throw new InvalidContractor("The first row needs the columns name, kind and islands.");
+  const list = (s: string) => s.split(/[;|]/).map((x) => x.trim());
+  return rows.map((r, n) => {
+    const v = (c: Column) => (at(c) < 0 ? "" : (r[at(c)] ?? ""));
+    try {
+      return newContractor(null, { name: v("name"), kind: v("kind").trim(), islands: list(v("islands")), services: list(v("services")), licenseNumber: v("licenseNumber"), licenseClass: v("licenseClass").trim(), licenseCheckedOn: "", phone: v("phone"), website: v("website"), about: v("about"), leadEmail: v("leadEmail"), hidden: false, privateNote: v("privateNote") }, today);
+    } catch (err) {
+      throw err instanceof InvalidContractor ? new InvalidContractor(`Row ${n + 2}: ${err.message}`) : err;
+    }
+  });
+}

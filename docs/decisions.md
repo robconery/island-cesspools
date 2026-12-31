@@ -54,3 +54,23 @@
 **Status:** accepted
 **Decision:** No contractor names or links on the public site for now. Prices taken from a contractor say so without naming them; `docs/facts.md` keeps the source.
 **Why:** Rob does not want contractor names shown yet.
+
+## D-012 · 2026-12-31 · feature
+**Status:** accepted
+**Decision:** The contractor list, ratings and matches live on a private desk at `/desk`, open only to the verified `LEADS_TO` address. AI suggests, the owner presses send, the homeowner picks who gets their details.
+**Why:** Rob wants people emailed back by match and rating, and no contractor names on the site yet. It also keeps the promise to ask before sharing.
+
+## D-013 · 2026-12-31 · data
+**Status:** accepted
+**Decision:** Ratings come from homeowners we introduced, one review each. Google ratings are a link to look up, not stored.
+**Why:** Google's terms restrict keeping its ratings. Reviews tied to an introduction are hard to fake. Federal rules (16 CFR 465.7) bar hiding reviews for being negative.
+
+## D-014 · 2026-12-31 · data
+**Status:** accepted
+**Decision:** Nobody is offered to a homeowner until the owner records the date they saw the license active. The list is imported by CSV, never committed.
+**Why:** HRS 444-9.2 on advertising unlicensed contractors, and this repository is public.
+
+## D-015 · 2026-12-31 · architecture
+**Status:** accepted
+**Decision:** Claude Opus 5.6 sorts each request into fixed choices plus one line for the owner. It writes nothing a homeowner sees.
+**Why:** A note typed into the form can't steer an email. The model needs 30-day retention, which the privacy page says.

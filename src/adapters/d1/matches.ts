@@ -32,12 +32,12 @@ export class D1MatchLookup implements MatchLookup {
   }
 
   private async withOffers(row: typeof lead.$inferSelect): Promise<LeadMatches> {
-    const { matchToken, summary: _summary, ...details } = row;
+    const { id, createdAt, name, email, phone, island, need, timeline, notes, plan } = row;
     const [offers, ratings] = await Promise.all([
       this.db.select({ contractor, sentAt: match.sentAt, chosenAt: match.chosenAt }).from(match).innerJoin(contractor, eq(contractor.id, match.contractorId)).where(eq(match.leadId, row.id)).orderBy(asc(match.foundAt), asc(match.position)),
       ratingsById(this.db),
     ]);
-    return { lead: details, token: matchToken, offers: offers.map((o) => ({ ...o, contractor: { ...o.contractor, rating: ratings.get(o.contractor.id) ?? null } })) };
+    return { lead: { id, createdAt, name, email, phone, island, need, timeline, notes, plan }, token: row.matchToken, offers: offers.map((o) => ({ ...o, contractor: { ...o.contractor, rating: ratings.get(o.contractor.id) ?? null } })) };
   }
 }
 
@@ -95,8 +95,8 @@ export class D1RequestDesk implements RequestDesk {
       ratingsById(this.db),
     ]);
     const done = new Set(reviewed.map((r) => `${r.leadId} ${r.contractorId}`));
-    return rows.map(({ matchToken: _token, ...l }) => ({
-      ...l,
+    return rows.map((l) => ({
+      id: l.id, createdAt: l.createdAt, name: l.name, email: l.email, phone: l.phone, island: l.island, need: l.need, timeline: l.timeline, notes: l.notes, plan: l.plan, summary: l.summary,
       offers: offers.filter((o) => o.leadId === l.id).map((o) => ({ contractorId: o.contractorId, name: o.name, rating: ratings.get(o.contractorId) ?? null, sent: o.sentAt !== null, chosen: o.chosenAt !== null, reviewed: done.has(`${o.leadId} ${o.contractorId}`) })),
     }));
   }

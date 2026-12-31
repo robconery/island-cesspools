@@ -19,7 +19,7 @@ import { FREE_PLAN, PLANS } from "./billing/plans";
 import { DeleteAccount, RemoveAvatar, RenameUser, SetAvatar } from "./core/account/commands";
 import { RequestSignInCode } from "./core/auth/commands";
 import { ApplyStripeEvent, OpenBillingPortal, StartCheckout } from "./core/billing/commands";
-import { SaveContractor } from "./core/contractors/commands";
+import { ImportContractors, SaveContractor } from "./core/contractors/commands";
 import { RequestContractor } from "./core/leads/commands";
 import { AskForReview, ChooseBusiness, SendMatches, SuggestMatches } from "./core/matching/commands";
 import { DecideReview, LeaveReview } from "./core/reviews/commands";
@@ -92,6 +92,7 @@ export function wire() {
     leaveReview: new LeaveReview({ matches: matchLookup, lookup: new D1ReviewLookup(db), reviews, ids: new RandomIds(), clock: new SystemClock() }),
     decideReview: new DecideReview({ reviews }),
     saveContractor: new SaveContractor({ contractors: new D1ContractorWriter(db), lookup: new D1ContractorLookup(db), clock: new SystemClock() }),
+    importContractors: new ImportContractors({ contractors: new D1ContractorWriter(db), lookup: new D1ContractorLookup(db), clock: new SystemClock() }),
     matchPage: new D1MatchPage(db),
     requestDesk: new D1RequestDesk(db),
     contractorDesk: new D1ContractorDesk(db),

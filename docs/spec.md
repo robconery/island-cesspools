@@ -7,7 +7,7 @@ The readable scope, with research and Steve's review: https://claude.ai/artifact
 **Goal.** A request with name, email, need and timeline in Rob's inbox. People find the site through Google.
 
 ## Not building
-Homeowner accounts, contractor dashboard, lead auctions, reviews, chatbot, native app.
+Homeowner accounts, contractor dashboard, lead auctions, chatbot, native app. No contractor names on the public site (D-011).
 
 ## Features
 
@@ -28,6 +28,17 @@ Ten questions, one per screen. The answers live in the link, never an address or
 - Given email is down, then the request is still saved.
 - Given no consent, or a fourth request in a day from one address, then it is refused with a plain message.
 
+### Matching (private: `/desk`, and `/match/<token>` for one homeowner)
+Contractors, ratings and matches are only on the owner's desk. A homeowner sees names only when the owner emails them.
+- Given a new request, then the AI reads its need, timeline, island and notes (never the name, email or phone), and up to three businesses are suggested on the desk. Nobody is emailed.
+- Given no AI key, or a failed call, then matching goes by the need they picked.
+- Given a business whose license nobody has checked, then it can't be suggested or sent.
+- Given two that fit, then services come first, then rating, then fewest introductions. Payment is never an input.
+- Given the owner presses send, then the homeowner gets the names, ratings and a private link.
+- Given the homeowner chooses one, then only that business and the owner get their details.
+- Given an introduction, then that homeowner can leave one review. It counts once approved, and can't be left out for being negative.
+- Given anyone but the verified `LEADS_TO` address, then the desk is a 404.
+
 ### Guides (`/guides`)
 Each has a short answer, sources and a checked date.
 
@@ -42,6 +53,8 @@ Leads are sold by hand, one or two licensed businesses per island, three free an
 
 ## Data
 Requests: name, email, optional phone, island, need, timeline, notes, plan answers. Kept until deleted on request.
+Contractors: public business details, license, private notes. The list itself is not in this repository, which is public.
+Reviews: rating, text, name to show, tied to one request.
 
 ## Success, first 90 days after launch
 25 real requests, three businesses taking leads, one paid invoice.

@@ -1,13 +1,15 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { planById } from "@/billing/plans";
 import { wire } from "@/wiring";
-import { requireUser } from "../lib/session";
+import { isOwner, requireUser } from "../lib/session";
 
 export const metadata = { title: "Dashboard" };
 
 // The signed-in home. This is where your app goes.
 export default async function Dashboard() {
   const user = await requireUser();
+  if (isOwner(user)) redirect("/desk");
   const billing = await wire().billingSummary.forUser(user.id);
   const plan = planById(billing.planId);
   const first = user.name?.split(" ")[0];

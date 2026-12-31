@@ -16,6 +16,9 @@
 - [ ] P-009 · Real photographs of Hawaii homes and coast
 
 ## Sprint 3 · Getting paid · todo
-- [ ] P-010 · Private list of requests with a status
-- [ ] P-011 · Contractor profiles with license numbers
+- [x] P-010 · Private desk of requests with suggested matches · done, on a branch
+- [x] P-011 · Private contractor list with licenses, ratings and CSV import · done, on a branch
+- [x] P-013 · Match email, choose page, introductions and reviews · done, on a branch
+- [ ] P-014 · Check every license with the state and import the list
+- [ ] P-015 · Public contractor profiles, once Rob wants names shown
 - [ ] P-012 · Invoices through Stripe

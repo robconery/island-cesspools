@@ -1,5 +1,5 @@
 import { headers } from "next/headers";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { cache } from "react";
 import { wire } from "@/wiring";
 
@@ -12,6 +12,19 @@ export const getUser = cache(async () => {
 export async function requireUser() {
   const user = await getUser();
   if (!user) redirect("/sign-in");
+  return user;
+}
+
+/** True for the person who runs the site: signed in with the verified LEADS_TO address. */
+export function isOwner(user: { email: string; emailVerified: boolean }): boolean {
+  const { ownerEmail } = wire();
+  return Boolean(ownerEmail) && user.emailVerified && user.email.toLowerCase() === ownerEmail;
+}
+
+/** Guards every page and action of the desk. Anyone else is told the page doesn't exist. */
+export async function requireOwner() {
+  const user = await requireUser();
+  if (!isOwner(user)) notFound();
   return user;
 }
 
