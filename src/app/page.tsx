@@ -8,7 +8,7 @@ import { day, money, moneyRange } from "./lib/format";
 const ISLAND_FACTS: Record<(typeof ISLANDS)[number]["id"], string> = {
   hawaii: "About 49,000 cesspools, more than any other island.",
   maui: "Over 12,000 cesspools. The state loan is the main help open now.",
-  oahu: "The city adds up to $50,000 for some Priority 1 homes.",
+  oahu: "City loans and aid, up to $50,000 in total, for some Priority 1 homes.",
   kauai: "The county's $20,000 grants closed on October 23, 2026.",
   molokai: "Part of Maui County. The state map here dates from 2010.",
   lanai: "No public cesspool map covers it, but the 2050 law does.",
@@ -76,7 +76,7 @@ export default function Home() {
         <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.25fr] lg:gap-20">
           <div>
             <h2 className="title">State help shrinks every five years</h2>
-            <p className="mt-4 text-lg text-ink-2">On a $40,000 project, a low-income household approved by 2030 can get {money(top)} off and borrow the rest at 1%. By 2046 it is {money(periods.at(-1)?.subsidy ?? 0)} off and 6%.</p>
+            <p className="mt-4 text-lg text-ink-2">On a $40,000 project, a low-income household approved by 2030 can get {money(top)} off and borrow the rest at 1%. By 2046 it is {money(periods.at(-1)?.subsidy ?? 0)} off and 6%. Each round has limited money.</p>
             <Link href="/guides/loans-and-grants" className="link mt-5 inline-flex min-h-11 items-center">See every loan and grant</Link>
           </div>
           <table className="w-full border-separate border-spacing-y-3 text-left tabular-nums">

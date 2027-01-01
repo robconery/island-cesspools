@@ -1,7 +1,7 @@
 // The rules behind "your cesspool plan". Every number here has a source in docs/facts.md.
 // Change a number there and here together, and update FACTS_CHECKED.
 
-export const FACTS_CHECKED = "2026-12-31";
+export const FACTS_CHECKED = "2027-01-01";
 export const DEADLINE = "2050-01-01";
 export const LOAN_PHASE_2 = "2027-04-02";
 
@@ -33,7 +33,7 @@ export type Answers = {
   shared: boolean;
   /** Adding a bedroom, bathroom or kitchen. */
   renovating: boolean;
-  /** Repeated spills, pumping more than twice in a year, or other failure. */
+  /** Spilling more than once or pumping more than twice in 12 months, or other failure. */
   failing: boolean;
   livesThere: boolean;
   tier: Tier;
@@ -174,11 +174,11 @@ export function loanByPeriod(cost: number, tier: KnownTier): LoanPeriod[] {
   });
 }
 
-/** Whether the program looks open to this household, from the published conditions. */
+/** Whether the program looks open to this household, from the published conditions. It pays for stand-alone conversions only, not ones tied to a renovation. */
 export type LoanFit = "phase-1" | "phase-2" | "not-now" | "need-more";
 
-export function loanFit(a: Pick<Answers, "livesThere" | "tier" | "priority">): LoanFit {
-  if (!a.livesThere) return "not-now";
+export function loanFit(a: Pick<Answers, "livesThere" | "tier" | "priority" | "renovating">): LoanFit {
+  if (!a.livesThere || a.renovating) return "not-now";
   if (a.priority === 3) return "not-now";
   if (a.tier === "unknown" || a.priority === null) return "need-more";
   return a.tier === "higher" ? "phase-2" : "phase-1";
@@ -208,7 +208,7 @@ const STEPS: readonly Omit<Step, "start">[] = [
   { id: "engineer", title: "Choose a wastewater engineer", detail: "Ask two or three licensed civil engineers for a quote.", days: 30, basis: "ours" },
   { id: "design", title: "Soil test and design", detail: "The engineer tests the soil, surveys the lot and draws the plans.", days: 45, basis: "ours" },
   { id: "review", title: "State review", detail: "The Department of Health reads the plans. The state average is about 10 days.", days: 10, basis: "state" },
-  { id: "answers", title: "Engineer answers the state", detail: "Most plans come back with comments. The state average is about 25 days.", days: 25, basis: "state" },
+  { id: "answers", title: "Engineer answers the state", detail: "Plans often come back with comments. The state average is about 25 days.", days: 25, basis: "state" },
   { id: "build", title: "Construction", detail: "A licensed contractor installs the system and closes the cesspool. The state average is about 200 days.", days: 200, basis: "state" },
 ];
 

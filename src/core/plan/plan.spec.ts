@@ -34,6 +34,9 @@ describe("the state loan", () => {
   describe("given a Priority 3 cesspool", () => {
     it("is not open now", () => expect(loanFit(answers({ priority: 3 }))).toBe("not-now"));
   });
+  describe("given a conversion that is part of a renovation", () => {
+    it("is not open now", () => expect(loanFit(answers({ renovating: true }))).toBe("not-now"));
+  });
   describe("given a higher income", () => {
     it("points to phase 2", () => expect(loanFit(answers({ tier: "higher" }))).toBe("phase-2"));
   });

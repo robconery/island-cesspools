@@ -28,7 +28,7 @@ export default function Page() {
         <li><strong>Priority 2</strong> is the next quarter.</li>
         <li><strong>Priority 3</strong> is the lower half.</li>
       </ul>
-      <p>The level does not set a deadline. It does affect money: the state loan covers Priority 1 and 2 for now. <a href="https://seagrant.soest.hawaii.edu/cesspools-tool/">Look up your area on the map</a>. Molokaʻi and Lānaʻi are missing from much of the data, so call the state if you live there.</p>
+      <p>The level does not set a deadline. It does affect money: the state loan covers Priority 1 and 2 for now. <a href="https://seagrant.soest.hawaii.edu/cesspools-tool/">Look up your area on the map</a>. Molokaʻi and Lānaʻi are missing from much of the data, so call the state if you live there. Areas with very few cesspools are not ranked either.</p>
 
       <h2>Buying a house with a cesspool</h2>
       <p>The cost comes with the house. Before you make an offer:</p>
