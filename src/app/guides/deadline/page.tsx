@@ -23,13 +23,12 @@ export default function Page() {
       <h3>The cesspool is failing</h3>
       <p>The state can require an upgrade when a cesspool:</p>
       <ul>
-        <li>has been pumped more than twice in 12 months</li>
-        <li>has spilled more than once</li>
+        <li>has been pumped more than twice, or has spilled more than once, in the last 12 months</li>
         <li>has caused illness, a nuisance or unsanitary conditions</li>
         <li>drains straight into groundwater</li>
       </ul>
       <h3>More than one home uses it</h3>
-      <p>Federal law is stricter. Cesspools that serve more than one home have been banned since April 5, 2005. EPA counts apartment buildings, duplexes and a house with an ʻohana unit. A cesspool that serves only one single-family home is not covered by the federal ban.</p>
+      <p>Federal law is stricter. Cesspools that serve more than one home have been banned since April 5, 2005. EPA counts apartment buildings, duplexes and a house with an ʻohana unit. The state also counts a house that is used for a business, such as a salon or a childcare center. A cesspool that serves only one single-family home is not covered by the federal ban.</p>
       <p>If yours is shared, talk to an engineer now. EPA may reduce the penalty for owners who report it themselves and close it quickly.</p>
 
       <h2>Who can get an exemption</h2>
@@ -39,7 +38,7 @@ export default function Page() {
       <p>Breaking the state&apos;s water pollution law can bring a fine of up to $60,000 for each offense, and each day counts as a separate one.</p>
 
       <h2>Why some people start now</h2>
-      <p>The deadline is far away, but the state&apos;s loan terms get worse every five years. The lowest rates and the largest subsidies are for loans approved by the end of 2030. See <Link href="/guides/loans-and-grants">loans and grants</Link>.</p>
+      <p>The deadline is far away, but the state&apos;s loan terms get worse over time. The lowest rates and the largest subsidies are for loans approved by the end of 2030. See <Link href="/guides/loans-and-grants">loans and grants</Link>.</p>
     </Guide>
   );
 }

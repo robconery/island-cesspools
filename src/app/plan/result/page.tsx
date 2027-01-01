@@ -15,7 +15,7 @@ const MAP = "https://seagrant.soest.hawaii.edu/cesspools-tool/";
 function verdict(a: Answers): { title: string; text: string } {
   const u = urgency(a);
   if (u.reasons.includes("shared")) return { title: "Act now. A shared cesspool is already banned.", text: "Federal law has banned cesspools that serve more than one home since April 5, 2005. That can include a house with an ʻohana unit. Ask an engineer to confirm, and read about EPA's self-disclosure option, which can reduce a penalty." };
-  if (u.reasons.includes("failing")) return { title: "Start now. Your cesspool may already need replacing.", text: "State rules can require an upgrade after more than one spill, or more than two pumpings in 12 months. Call an engineer before it gets worse." };
+  if (u.reasons.includes("failing")) return { title: "Start now. Your cesspool may already need replacing.", text: "State rules can require an upgrade after more than one spill or more than two pumpings in 12 months. Call an engineer before it gets worse." };
   if (u.reasons.includes("renovating")) return { title: "Sort out the cesspool before you build.", text: "Adding bedrooms, a bathroom or a kitchen can trigger an upgrade. Ask about it before you apply for a building permit." };
   if (u.reasons.includes("loan")) return { title: "You have until 2050, but the best help ends in 2030.", text: "The state loan has its lowest rates and largest subsidies for projects approved by the end of 2030." };
   if (u.level === "soon") return { title: "You have until 2050. It's worth starting to plan.", text: "Your area ranks among the higher-risk ones, and those have been first in line for help and for proposed earlier deadlines." };
@@ -90,10 +90,10 @@ export default async function ResultPage({ searchParams }: { searchParams: Promi
         <div className="wrap">
           <h2 id="help" className="title">Loans and money off</h2>
           <div className="mt-4 max-w-2xl text-lg text-ink-2">
-            {fit === "phase-1" && <p>You may qualify for the state loan now. It also asks for a rural area, a credit score of 600 or more, and property taxes paid up to date. Homesteads on Hawaiian Home Lands are not included yet.</p>}
+            {fit === "phase-1" && <p>You may qualify for the state loan now. It also asks for a rural area, a credit score of 600 or more, and property taxes paid up to date. The first round has money for only about 40 to 50 homes statewide, so apply early. Homesteads on Hawaiian Home Lands are not included yet.</p>}
             {fit === "phase-2" && <p>{today < LOAN_PHASE_2 ? `The state loan opens to higher incomes on ${day(LOAN_PHASE_2)}, if money is left.` : "The state loan is open to higher incomes while money is left."} There is no subsidy at this level, and the income limit is $400,000.</p>}
             {fit === "need-more" && <p>You may qualify for the state loan. It covers rural Priority 1 and 2 cesspools, and the terms depend on income. {(a.island === "molokai" || a.island === "lanai") && a.priority === null && `${island.name} has no priority ranking, so ask the program how it treats your area. `}{a.priority === null && a.island !== "molokai" && a.island !== "lanai" && <a className="link" href={MAP} target="_blank" rel="noreferrer">Find your priority level</a>}</p>}
-            {fit === "not-now" && <p>{a.livesThere ? "The state loan covers Priority 1 and 2 cesspools for now, so yours is not included yet." : "The state loan is only for owners who live in the house, so it doesn't fit this one."}</p>}
+            {fit === "not-now" && <p>{a.livesThere && a.renovating ? "For now the state loan covers stand-alone cesspool conversions only, not ones that are part of a renovation or a new unit. Ask the program before you combine the two." : a.livesThere ? "The state loan covers Priority 1 and 2 cesspools for now, so yours is not included yet." : "The state loan is only for owners who live in the house, so it doesn't fit this one."}</p>}
           </div>
 
           {periods && fit !== "not-now" && (
@@ -114,15 +114,15 @@ export default async function ResultPage({ searchParams }: { searchParams: Promi
                   ))}
                 </tbody>
               </table>
-              <p className="mt-4 text-base text-ink-2">Years are when the loan is approved. Payments are our math from the published rates, over {tier === "higher" ? 15 : 25} years, at today&apos;s prices.</p>
+              <p className="mt-4 text-base text-ink-2">Years are when the loan is approved. Payments are our math from the published rates, over {tier === "higher" ? 15 : 25} years, at today&apos;s prices.{tier === "higher" ? "" : " Households under 120% of the area median can instead pay only interest for 15 years, then owe the full balance."}</p>
             </div>
           )}
 
           <ul className="mt-6 grid gap-3 text-lg">
-            {island.county === "honolulu" && a.priority !== 2 && a.priority !== 3 && <li className="rounded-3xl bg-card p-5 sm:px-8">Honolulu adds up to $50,000 for Priority 1 homes with a household income under $100,000.</li>}
+            {island.county === "honolulu" && a.priority !== 2 && a.priority !== 3 && <li className="rounded-3xl bg-card p-5 sm:px-8">Honolulu has its own loans and aid for Priority 1 homes with a household income under $100,000, up to $50,000 in total. The home does not have to be in a rural area.</li>}
             {island.county === "kauai" && <li className="rounded-3xl bg-card p-5 sm:px-8">Kauaʻi County&apos;s $20,000 grants closed on October 23, 2026. Call (808) 241-4444 to ask about the next round.</li>}
-            {island.county === "hawaii" && <li className="rounded-3xl bg-card p-5 sm:px-8">Hawaiʻi County has a home improvement loan of $2,000 to $50,000 at 3%. You can&apos;t combine it with the state loan.</li>}
-            {island.county === "maui" && <li className="rounded-3xl bg-card p-5 sm:px-8">We found no open Maui County cesspool grant. The state loan covers {island.name}.</li>}
+            {island.county === "hawaii" && <li className="rounded-3xl bg-card p-5 sm:px-8">Hawaiʻi County has a home improvement loan of $2,500 to $50,000 at 3%, due in full after 15 years. You can&apos;t combine it with the state loan.</li>}
+            {island.county === "maui" && <li className="rounded-3xl bg-card p-5 sm:px-8">We found no open Maui County cesspool grant.{a.island === "maui" ? "" : ` The state loan asks for a priority ranking, and ${island.name} has none, so call the program at (808) 587-3868 before you count on it.`}</li>}
           </ul>
           <a className="link mt-6 inline-flex min-h-11 items-center text-lg" href={HGIA} target="_blank" rel="noreferrer">Read the official loan terms</a>
         </div>

@@ -59,3 +59,8 @@
 **Status:** accepted
 **Decision:** Each request is also added to a private Google Sheet, through an Apps Script web app on the sheet. The site keeps its own form and the database stays the main copy. The form gains "Info and a contractor list".
 **Why:** Rob wants requests in Google Sheets. The script needs no Google Cloud account or key. The daily limit and the contractor desk read the database. D-012 to D-015 are on the contractor branch.
+
+## D-017 · 2027-01-01 · data
+**Status:** accepted
+**Decision:** Every fact was rechecked and corrected. The plan no longer says a conversion done as part of a renovation fits the state loan. Honolulu's help is described as loan and aid together, not as $50,000 on top.
+**Why:** The loan's own guidelines exclude renovations and cap Honolulu's loan plus aid at $50,000.
