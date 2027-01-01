@@ -20,8 +20,10 @@ export class ResendMailer implements Mailer {
         method: "POST",
         headers: { Authorization: `Bearer ${this.apiKey}`, "Content-Type": "application/json" },
         body: JSON.stringify({ from: this.from, to: mail.to, subject: mail.subject, html: mail.html, text: mail.text }),
+        signal: AbortSignal.timeout(10_000),
       });
-      if (!res.ok) console.error(`[mail] Resend answered ${res.status}: ${await res.text()}`);
+      // Resend's message can repeat the address, so only its error name is logged.
+      if (!res.ok) console.error(`[mail] Resend answered ${res.status}: ${await errorName(res)}`);
       return res.ok;
     } catch (err) {
       console.error("[mail] Resend could not be reached", err);
@@ -46,4 +48,9 @@ export class ConsoleMailer implements Mailer {
     console.log(`\n[mail] (dev, not sent) To: ${mail.to}\n[mail] ${mail.subject}\n${mail.text}\n`);
     return true;
   }
+}
+
+async function errorName(res: Response): Promise<string> {
+  const body: unknown = await res.json().catch(() => null);
+  return typeof body === "object" && body !== null && "name" in body && typeof body.name === "string" ? body.name : "no reason given";
 }

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { Mail, Mailer } from "../shared/ports";
 import { FixedClock } from "../testing/fakes";
 import { RequestSignInCode } from "./commands";
-import { RESEND_WAIT_MS, SignInCodeRefused } from "./model";
+import { maySignIn, RESEND_WAIT_MS, SignInCodeRefused } from "./model";
 import type { CodeIssuer, CodeThrottle } from "./ports";
 
 const now = new Date("2026-01-10T12:00:00Z");
@@ -20,13 +20,14 @@ const brokenIssuer: CodeIssuer = { issue: async () => { throw new Error("db down
 const neverSent: CodeThrottle = { lastIssuedAt: async () => null };
 const sentAgo = (ms: number): CodeThrottle => ({ lastIssuedAt: async () => new Date(now.getTime() - ms) });
 
-const request = (email: string, deps: { mailer: Mailer; issuer?: CodeIssuer; throttle?: CodeThrottle }) =>
+const request = (email: string, deps: { mailer: Mailer; issuer?: CodeIssuer; throttle?: CodeThrottle; maySignIn?: (email: string) => boolean }) =>
   new RequestSignInCode({
     issuer: deps.issuer ?? issuer,
     throttle: deps.throttle ?? neverSent,
     mailer: deps.mailer,
     clock: new FixedClock(now),
     appName: "Acme",
+    maySignIn: deps.maySignIn ?? (() => true),
   }).execute({ email });
 
 describe("requesting a sign-in code", () => {
@@ -87,4 +88,18 @@ describe("requesting a sign-in code", () => {
       });
     });
   });
+});
+
+describe("keeping sign-in to the site's owner", () => {
+  const site = { ownerEmail: "Owner@Example.com", dev: false };
+  describe("given someone who isn't the owner", () => {
+    const mailer = new FakeMailer(true);
+    it("refuses them a code", async () => {
+      await expect(request("pat@example.com", { mailer, maySignIn: (e) => maySignIn(e, site) })).rejects.toBeInstanceOf(SignInCodeRefused);
+    });
+    it("sends them nothing", () => expect(mailer.sent).toHaveLength(0));
+  });
+  it("given the owner, however it is typed, then it lets them in", () => expect(maySignIn(" owner@example.com", site)).toBe(true));
+  it("given a live site with no owner set, then it lets nobody in", () => expect(maySignIn("pat@example.com", { ownerEmail: undefined, dev: false })).toBe(false));
+  it("given a dev server with no owner set, then it lets anyone in", () => expect(maySignIn("pat@example.com", { ownerEmail: undefined, dev: true })).toBe(true));
 });

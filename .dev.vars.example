@@ -19,7 +19,8 @@ BETTER_AUTH_URL=http://localhost:5173
 RESEND_API_KEY=
 # A sender on a domain you verified in Resend.
 MAIL_FROM=Island Cesspools <hello@example.com>
-# Emails you about each homeowner request. Optional when the Google Sheet below is set.
+# Emails you about each homeowner request, and is the only address that can sign in.
+# Leave it blank locally and anyone can sign in on your dev server. In production, blank means nobody can.
 LEADS_TO=
 # Adds each request to a Google Sheet. The web app address from docs/guides/leads-sheet.md.
 # Anyone who has it can add rows, so keep it out of the repository.

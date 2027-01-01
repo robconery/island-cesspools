@@ -37,7 +37,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
 
   return (
     <>
-      <main className="mx-auto max-w-5xl px-5 py-10">
+      <main id="main" className="mx-auto max-w-5xl px-5 py-10">
         <h1 className="text-2xl font-semibold tracking-tight">Account</h1>
         <p className="mt-1 text-sm text-ink-2">Signed in as {user.email}</p>
 

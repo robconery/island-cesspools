@@ -8,6 +8,12 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 /** A sign-in code was not sent. The message is written for the person at the form. */
 export class SignInCodeRefused extends Error {}
 
+/** Sign-in belongs to the person who runs the site. With no owner set, only a dev server lets people in. */
+export function maySignIn(email: string, site: { ownerEmail: string | undefined; dev: boolean }): boolean {
+  const owner = site.ownerEmail?.trim().toLowerCase();
+  return owner ? email.trim().toLowerCase() === owner : site.dev;
+}
+
 export function normalizeEmail(raw: string): string | null {
   const email = raw.trim().toLowerCase();
   return email.length <= 254 && EMAIL.test(email) ? email : null;

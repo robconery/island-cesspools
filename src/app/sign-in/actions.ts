@@ -2,6 +2,7 @@
 
 import { SignInCodeRefused } from "@/core/auth/model";
 import { wire } from "@/wiring";
+import { tooFast } from "../lib/session";
 
 export type CodeResult = { ok: true; email: string } | { ok: false; error: string };
 
@@ -10,6 +11,7 @@ export type CodeResult = { ok: true; email: string } | { ok: false; error: strin
  * accepted the message; any failure comes back as an error for the form to show.
  */
 export async function sendSignInCode(email: string): Promise<CodeResult> {
+  if (await tooFast("sign-in")) return { ok: false, error: "That was a lot of tries. Wait a minute and try again." };
   const app = wire();
   try {
     return { ok: true, email: await app.requestSignInCode.execute({ email: String(email ?? "") }) };

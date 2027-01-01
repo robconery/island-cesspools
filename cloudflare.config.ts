@@ -8,7 +8,7 @@ export default defineConfig({
     entrypoint: "vinext/server/fetch-handler",
     compatibilityDate: "2026-12-07",
     compatibilityFlags: ["nodejs_compat"],
-    domains: ["islandcesspool.info"],
+    domains: ["islandcesspool.info", "www.islandcesspool.info"],
     assets: {
       htmlHandling: "none",
       notFoundHandling: "none",
@@ -19,6 +19,8 @@ export default defineConfig({
       DB: bindings.d1({ name: "island-cesspools" }),
       // File storage: uploads and anything you serve from /files. See docs/guides/storage.md.
       FILES: bindings.r2({ name: "island-cesspools-files" }),
+      // How often one visitor can send a form or look up an address, per minute.
+      VISITOR_LIMIT: bindings.rateLimit({ namespace: "7301", simple: { limit: 10, period: 60 } }),
       APP_NAME: bindings.secret(),
       BETTER_AUTH_SECRET: bindings.secret(),
       BETTER_AUTH_URL: bindings.secret(),

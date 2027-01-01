@@ -4,13 +4,14 @@ import { D1BillingSummary, D1SubscriptionLookup, D1SubscriptionWriter } from "./
 import { D1CodeThrottle, D1Users } from "./adapters/d1/users";
 import { D1LeadCount, D1LeadWriter } from "./adapters/d1/leads";
 import { mailer } from "./adapters/email/mailer";
-import { appEnv, appName, secret, siteUrl } from "./adapters/env";
+import { appEnv, appName, secret, signInAllowed, siteUrl } from "./adapters/env";
 import { AppsScriptLeadSheet } from "./adapters/google/leads-sheet";
 import { verifyStripeSignature } from "./adapters/stripe/signature";
 import { R2FileWriter, R2PublicFiles } from "./adapters/r2/files";
 import { StripeGateway } from "./adapters/stripe/stripe-gateway";
 import { StateMapLookup } from "./adapters/geodata/state-map-lookup";
 import { ConsoleLogger, RandomIds, SystemClock } from "./adapters/system/system";
+import { CloudflareVisitorLimit } from "./adapters/system/visitor-limit";
 import { FREE_PLAN, PLANS } from "./billing/plans";
 import { DeleteAccount, RemoveAvatar, RenameUser, SetAvatar } from "./core/account/commands";
 import { RequestSignInCode } from "./core/auth/commands";
@@ -54,6 +55,7 @@ export function wire() {
     siteUrl: siteUrl(),
     now: () => new SystemClock().now(),
     log,
+    visitorLimit: new CloudflareVisitorLimit(appEnv.VISITOR_LIMIT),
 
     // Homeowners
     cesspoolLookup: new StateMapLookup() as CesspoolLookup,
@@ -82,6 +84,7 @@ export function wire() {
       mailer: mailer(),
       clock: new SystemClock(),
       appName: appName(),
+      maySignIn: signInAllowed,
     }),
 
     // Billing

@@ -59,3 +59,13 @@
 **Status:** accepted
 **Decision:** Each request is also added to a private Google Sheet, through an Apps Script web app on the sheet. The site keeps its own form and the database stays the main copy. The form gains "Info and a contractor list".
 **Why:** Rob wants requests in Google Sheets. The script needs no Google Cloud account or key. The daily limit and the contractor desk read the database. D-012 to D-015 are on the contractor branch.
+
+## D-017 · 2027-01-01 · security
+**Status:** accepted
+**Decision:** Only the `LEADS_TO` address can sign in. One visitor can send 10 form, lookup or sign-in tries a minute. After 50 requests in 24 hours the site saves new ones but stops emailing about them, and tells the owner once.
+**Why:** Anyone could make an account on the live site, and a robot could use the request form to email strangers from our domain. The limits store no visitor addresses.
+
+## D-018 · 2027-01-01 · security
+**Status:** accepted
+**Decision:** A plan link is rebuilt from its answers before it is saved or emailed. Every page sends security headers, and www.islandcesspool.info redirects to the main address.
+**Why:** Text hidden in a plan link reached the homeowner's email. Found in the security review, which one reviewer did in place of the four councils to keep the process light.

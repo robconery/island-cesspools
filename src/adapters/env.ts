@@ -1,9 +1,11 @@
 import { env } from "cloudflare:workers";
+import { maySignIn } from "../core/auth/model";
 
 /** The secrets and bindings from cloudflare.config.ts. Blank strings count as missing. */
 type AppEnv = {
   DB: D1Database;
   FILES: R2Bucket;
+  VISITOR_LIMIT?: RateLimit;
   APP_NAME?: string;
   BETTER_AUTH_SECRET?: string;
   BETTER_AUTH_URL?: string;
@@ -23,7 +25,7 @@ type AppEnv = {
 export const appEnv = env as unknown as AppEnv;
 
 /** The value of a secret, or undefined when it is missing or blank. */
-export function secret(name: Exclude<keyof AppEnv, "DB" | "FILES">): string | undefined {
+export function secret(name: Exclude<keyof AppEnv, "DB" | "FILES" | "VISITOR_LIMIT">): string | undefined {
   const v = appEnv[name]?.trim();
   return v ? v : undefined;
 }
@@ -35,3 +37,6 @@ export const siteUrl = () => (secret("BETTER_AUTH_URL") ?? "http://localhost:517
 
 /** True only under `bun run dev`. A production build can never turn on dev-only behaviour. */
 export const isDev = () => import.meta.env.DEV === true;
+
+/** Whether this address may sign in: only LEADS_TO, or anyone on a dev server that has none set. */
+export const signInAllowed = (email: string) => maySignIn(email, { ownerEmail: secret("LEADS_TO"), dev: isDev() });

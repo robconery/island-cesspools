@@ -31,7 +31,7 @@ export async function checkoutAction(form: FormData) {
       email: user.email,
       name: user.name ?? "",
       planId: String(form.get("plan") ?? ""),
-      origin: await origin(),
+      origin: origin(),
     });
   } catch (err) {
     console.error("[billing] checkout failed", err);
@@ -45,7 +45,7 @@ export async function portalAction() {
   const user = await requireUser();
   let url: string;
   try {
-    url = await wire().openBillingPortal.execute({ userId: user.id, origin: await origin() });
+    url = await wire().openBillingPortal.execute({ userId: user.id, origin: origin() });
   } catch (err) {
     console.error("[billing] portal failed", err);
     redirect(`/account?billing=${err instanceof BillingOff ? "off" : "failed"}`);

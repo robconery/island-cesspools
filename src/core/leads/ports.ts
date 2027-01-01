@@ -9,7 +9,8 @@ export interface LeadSheet {
   add(row: readonly string[]): Promise<boolean>;
 }
 
-/** How many requests one address has sent since a time. */
+/** How many requests have arrived since a time. */
 export interface LeadCount {
   since(email: string, from: Date): Promise<number>;
+  fromEveryoneSince(from: Date): Promise<number>;
 }

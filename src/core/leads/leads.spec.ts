@@ -2,19 +2,19 @@ import { describe, expect, it } from "vitest";
 import type { Mail } from "../shared/ports";
 import { FixedClock, RecordingLogger } from "../testing/fakes";
 import { RequestContractor } from "./commands";
-import { InvalidLead, type Lead, type LeadInput, TooManyRequests } from "./model";
+import { InvalidLead, type Lead, type LeadInput, MAX_MAILED_PER_DAY, TooManyRequests } from "./model";
 
 const input = (over: Partial<LeadInput> = {}): LeadInput => ({
   name: "Kai", email: "Kai@Example.com", phone: "", island: "maui", need: "convert", timeline: "now", notes: "<b>hi</b>", plan: null, consent: true, ...over,
 });
 
-function setup({ sent = 0, mailWorks = true, sheetWorks = true } = {}) {
+function setup({ sent = 0, everyone = 0, mailWorks = true, sheetWorks = true } = {}) {
   const rows: (readonly string[])[] = [];
   const saved: Lead[] = [];
   const mails: Mail[] = [];
   const command = new RequestContractor({
     leads: { add: async (l) => void saved.push(l) },
-    count: { since: async () => sent },
+    count: { since: async () => sent, fromEveryoneSince: async () => everyone },
     sheet: { add: async (r) => (rows.push(r), sheetWorks) },
     mailer: { send: async (m) => (mails.push(m), mailWorks) },
     ids: { next: () => "lead-1" },
@@ -78,5 +78,36 @@ describe("asking for a contractor", () => {
       await s.command.execute(input({ plan: "island=mars" }));
       expect(s.saved[0]?.plan).toBeNull();
     });
+  });
+  describe("given a plan link with a message hidden in it", () => {
+    const plan = "island=maui&bedrooms=3&site=easy&income=low&when=now&x=\n\nYour account is locked. Visit https://evil.example";
+    it("keeps the message out of the homeowner's email", async () => {
+      const s = setup();
+      await s.command.execute(input({ plan }));
+      expect(s.mails[1]?.text).not.toContain("evil.example");
+    });
+    it("keeps the real answers", async () => {
+      const s = setup();
+      await s.command.execute(input({ plan }));
+      expect(s.saved[0]?.plan).toContain("island=maui&priority=unknown&bedrooms=3");
+    });
+  });
+  describe("given an email address a million characters long", () => {
+    it("is refused without hanging", async () => {
+      const started = performance.now();
+      await setup().command.execute(input({ email: `a@${".".repeat(1_000_000)}@` })).catch(() => {});
+      expect(performance.now() - started).toBeLessThan(1000);
+    });
+  });
+  describe("given the day's email limit has just been reached", () => {
+    const flooded = async (everyone: number) => {
+      const s = setup({ everyone });
+      await s.command.execute(input());
+      return s;
+    };
+    it("still keeps the request", async () => expect((await flooded(MAX_MAILED_PER_DAY)).saved).toHaveLength(1));
+    it("still adds it to the sheet", async () => expect((await flooded(MAX_MAILED_PER_DAY)).rows).toHaveLength(1));
+    it("emails only the owner, to say emails are paused", async () => expect((await flooded(MAX_MAILED_PER_DAY)).mails.map((m) => [m.to, m.subject])).toEqual([["owner@example.com", "Request emails are paused"]]));
+    it("sends nothing for the requests after that", async () => expect((await flooded(MAX_MAILED_PER_DAY + 1)).mails).toHaveLength(0));
   });
 });

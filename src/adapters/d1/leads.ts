@@ -19,4 +19,9 @@ export class D1LeadCount implements LeadCount {
     const [row] = await this.db.select({ n: count() }).from(lead).where(and(eq(lead.email, email), gte(lead.createdAt, from)));
     return row?.n ?? 0;
   }
+
+  async fromEveryoneSince(from: Date) {
+    const [row] = await this.db.select({ n: count() }).from(lead).where(gte(lead.createdAt, from));
+    return row?.n ?? 0;
+  }
 }

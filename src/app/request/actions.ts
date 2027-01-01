@@ -2,6 +2,7 @@
 
 import { InvalidLead, type LeadField, type LeadInput, TooManyRequests } from "@/core/leads/model";
 import { wire } from "@/wiring";
+import { tooFast } from "../lib/session";
 
 export type LeadFormState = {
   status: "idle" | "sent" | "error";
@@ -28,6 +29,7 @@ export async function sendRequest(_: LeadFormState, form: FormData): Promise<Lea
   };
   // People never see this field. Something that fills it in is a robot, and is told nothing.
   if (text("website")) return { status: "sent" };
+  if (await tooFast("request")) return { status: "error", message: "That was a lot of tries. Please wait a minute and send it again.", values };
   try {
     await wire().requestContractor.execute({ ...values, plan: text("plan") || null });
     return { status: "sent" };
