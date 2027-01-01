@@ -27,6 +27,15 @@ describe("sending through Resend", () => {
     });
   }
 
+  describe("given Resend's error repeats the address", () => {
+    it("keeps the address out of the logs", async () => {
+      const log = vi.spyOn(console, "error").mockClear().mockImplementation(() => {});
+      const refusing = vi.fn(async () => Response.json({ name: "validation_error", message: "pat@example.com is not allowed" }, { status: 422 }));
+      await new ResendMailer("re_test", "App <hi@example.com>", refusing).send(mail);
+      expect(String(log.mock.calls[0])).toBe("[mail] Resend answered 422: validation_error");
+    });
+  });
+
   describe("given Resend cannot be reached", () => {
     it("reports it as not sent", async () => {
       vi.spyOn(console, "error").mockImplementation(() => {});

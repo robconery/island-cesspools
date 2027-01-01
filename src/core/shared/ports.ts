@@ -22,3 +22,8 @@ export interface Logger {
   warn(message: string, data?: Record<string, unknown>): void;
   error(message: string, data?: Record<string, unknown>): void;
 }
+
+/** Whether a visitor may do something again so soon. */
+export interface VisitorLimit {
+  allows(action: string, visitor: string): Promise<boolean>;
+}

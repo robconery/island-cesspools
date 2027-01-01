@@ -60,6 +60,11 @@ export class TooManyRequests extends Error {
 }
 
 export const MAX_PER_DAY = 3;
+/**
+ * Requests from everyone in a day before the site stops sending email about them. Past this
+ * it is almost certainly a robot using the form to email strangers. Requests are still saved.
+ */
+export const MAX_MAILED_PER_DAY = 50;
 const EMAIL = /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;]+$/;
 const oneLine = (s: string) => s.replace(/\s+/g, " ").trim();
 
@@ -74,7 +79,8 @@ export function newLead(id: string, now: Date, i: LeadInput): Lead {
   const need = NEEDS.find((x) => x.id === i.need)?.id;
   const timeline = TIMELINES.find((x) => x.id === i.timeline)?.id;
   if (!name || name.length > 100) fields.name = "Tell us your name.";
-  if (!EMAIL.test(email) || email.length > 200) fields.email = "Enter an email address we can reply to.";
+  // Length first: this pattern takes minutes on a very long address.
+  if (email.length > 200 || !EMAIL.test(email)) fields.email = "Enter an email address we can reply to.";
   if (phone.length > 40) fields.phone = "That phone number is too long.";
   if (notes.length > 2000) fields.notes = "Keep this under 2,000 characters.";
   if (!island) fields.island = "Choose your island.";
@@ -125,6 +131,12 @@ export function ownerMail(lead: Lead, to: string, siteUrl: string): Mail {
     text: `${rows.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\nThey agreed to have these details shared with one local contractor or engineer at a time.`,
     html: `<table style="font:16px/1.5 sans-serif;border-collapse:collapse">${rows.map(([k, v]) => `<tr><td style="padding:6px 20px 6px 0;color:#4b6470;vertical-align:top">${k}</td><td style="padding:6px 0">${esc(v)}</td></tr>`).join("")}</table><p style="font:14px/1.5 sans-serif;color:#4b6470">They agreed to have these details shared with one local contractor or engineer at a time.</p>`,
   };
+}
+
+/** Tells the owner that the day's email limit was reached, so quiet is never mistaken for no requests. */
+export function pausedMail(to: string, siteUrl: string): Mail {
+  const text = `${siteUrl} has had ${MAX_MAILED_PER_DAY} requests in 24 hours, which may be a robot. New requests are still saved, but emails about them are paused until it slows down.`;
+  return { to, subject: "Request emails are paused", text, html: `<p style="font:16px/1.5 sans-serif">${esc(text)}</p>` };
 }
 
 /** The confirmation the homeowner gets. It repeats nothing they typed, so it can't be used to send someone else a message. */

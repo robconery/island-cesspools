@@ -5,8 +5,7 @@ const json = (status: number, message: string) => Response.json({ ok: status < 4
 
 /** Only this site's own pages may change a picture: the browser's Origin must be ours. */
 function sameOrigin(req: Request): boolean {
-  const origin = req.headers.get("origin");
-  return origin !== null && new URL(origin).host === (req.headers.get("x-forwarded-host") ?? req.headers.get("host"));
+  return req.headers.get("origin") === new URL(wire().siteUrl).origin;
 }
 
 /** Uploads a profile picture. The body is the file itself. */

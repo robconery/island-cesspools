@@ -15,10 +15,12 @@ export async function requireUser() {
   return user;
 }
 
-/** The site's own address, for links that leave and come back (Stripe, email). */
-export async function origin(): Promise<string> {
-  const h = await headers();
-  const host = h.get("x-forwarded-host") ?? h.get("host") ?? "localhost:5173";
-  const proto = h.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
-  return `${proto}://${host}`;
+/** The site's own address, for links that leave and come back (Stripe, email). Never read from the request, which a visitor controls. */
+export const origin = () => wire().siteUrl;
+
+/** True when this visitor is doing the same thing too often. */
+export async function tooFast(action: "request" | "lookup" | "sign-in"): Promise<boolean> {
+  // Set by Cloudflare on every request, and missing only on a dev server.
+  const visitor = (await headers()).get("cf-connecting-ip");
+  return visitor !== null && !(await wire().visitorLimit.allows(action, visitor));
 }

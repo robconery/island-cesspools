@@ -16,7 +16,7 @@ Sign-in codes go out by email through [Resend](https://resend.com). The free pla
 
 ## Homeowner requests
 
-Requests go to a [Google Sheet](leads-sheet.md). Set `LEADS_TO` as well if you want an email about each one. Homeowners get a confirmation from `MAIL_FROM` that invites them to reply, so that inbox must be read.
+Requests go to a [Google Sheet](leads-sheet.md). Set `LEADS_TO` as well if you want an email about each one. `LEADS_TO` is also the only address that can sign in on the live site. Homeowners get a confirmation from `MAIL_FROM` that invites them to reply, so that inbox must be read.
 
 ## How it behaves
 

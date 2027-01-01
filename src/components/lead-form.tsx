@@ -24,7 +24,7 @@ export function LeadForm({ plan = "", island = "", timeline = "", need = "" }: {
     return (
       <div ref={box} tabIndex={-1} className="rounded-3xl bg-card p-7 outline-none sm:p-10">
         <h3 className="title">Mahalo. We have your request.</h3>
-        <p className="mt-4 text-lg text-ink-2">We&apos;ll look for someone licensed on your island and email you before we share anything. A confirmation is on its way to your inbox.</p>
+        <p className="mt-4 text-lg text-ink-2">We&apos;ll look for someone licensed on your island and email you before we share anything. Look for our confirmation in your inbox. If it doesn&apos;t come, we still have your request.</p>
         <Link href="/guides/how-it-works" className="link mt-5 inline-flex min-h-11 items-center">See what happens in a conversion</Link>
       </div>
     );

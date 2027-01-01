@@ -8,11 +8,13 @@ import type { CodeIssuer, CodeThrottle } from "./ports";
  * was sent when it was not. Anything else throws SignInCodeRefused.
  */
 export class RequestSignInCode {
-  constructor(private readonly d: { issuer: CodeIssuer; throttle: CodeThrottle; mailer: Mailer; clock: Clock; appName: string }) {}
+  constructor(private readonly d: { issuer: CodeIssuer; throttle: CodeThrottle; mailer: Mailer; clock: Clock; appName: string; maySignIn: (email: string) => boolean }) {}
 
   async execute(input: { email: string }): Promise<string> {
     const email = normalizeEmail(input.email);
     if (!email) throw new SignInCodeRefused("That doesn't look like an email address.");
+
+    if (!this.d.maySignIn(email)) throw new SignInCodeRefused("Sign-in is only for the person who runs this site. You don't need an account to make a plan.");
 
     const wait = secondsToWait(await this.d.throttle.lastIssuedAt(email), this.d.clock.now());
     if (wait > 0) throw new SignInCodeRefused(`We just sent a code. Ask again in ${wait} seconds.`);

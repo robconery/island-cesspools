@@ -4,7 +4,7 @@ import { emailOTP } from "better-auth/plugins";
 import { drizzle } from "drizzle-orm/d1";
 import { signInCodeMail } from "../../core/auth/model";
 import * as schema from "../../db/schema";
-import { appEnv, appName, secret } from "../env";
+import { appEnv, appName, secret, signInAllowed } from "../env";
 import { mailer } from "../email/mailer";
 
 /** Which sign-in buttons to show. A provider appears only when both of its keys are set. */
@@ -40,6 +40,7 @@ export function createAuth() {
         // src/app/sign-in/actions.ts) so it can report a failed send. This hook
         // covers Better Auth's built-in endpoint if anything calls it directly.
         async sendVerificationOTP({ email, otp }) {
+          if (!signInAllowed(email)) return;
           if (!(await mailer().send(signInCodeMail(appName(), email, otp)))) throw new Error("Sign-in email was not sent");
         },
       }),
@@ -50,6 +51,10 @@ export function createAuth() {
     },
     account: { accountLinking: { enabled: true, trustedProviders: ["github", "google"] } },
     session: { expiresIn: 60 * 60 * 24 * 30, updateAge: 60 * 60 * 24 },
+    // Cloudflare sets this header itself, so a visitor can't fake it to get past the rate limits.
+    advanced: { ipAddress: { ipAddressHeaders: ["cf-connecting-ip"] } },
+    // The last gate, whichever way someone signs in: nobody else ever gets an account.
+    databaseHooks: { user: { create: { before: async (user) => signInAllowed(user.email) } } },
     onAPIError: { errorURL: "/sign-in" },
   });
 }
