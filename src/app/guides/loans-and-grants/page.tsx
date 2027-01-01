@@ -65,7 +65,7 @@ export default function Page() {
       </table>
 
       <h2>Help with the engineer&apos;s bill</h2>
-      <p>For a limited time, an EPA pilot can pay up to 90% of the engineering design for eligible low-income households. It does not pay for work you have already done, so ask before you hire someone.</p>
+      <p>For a limited time, an EPA pilot can pay up to 90% of the engineering design for eligible low- and moderate-income households. It does not pay for work you have already done, so ask before you hire someone.</p>
 
       <h2>County programs</h2>
       <ul>
